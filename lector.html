@@ -143,7 +143,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-03 · 86';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-03 · 87';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -1942,7 +1942,8 @@ function learningWordsHint(lang){
 const glossText = terms => (terms || []).map(t => `${t.src} → ${t.dst}${t.note ? ' (' + t.note + ')' : ''}`).join('; ');
 // un capítulo en partes (se simplifican en paralelo): hasta SIMP_CHUNK caracteres (⚙ Ajustes; antes eran 2500).
 // Partes más grandes: menos cortes y menos instrucciones repetidas (más barato), pero cada pedido tarda más
-const SIMP_CHUNK = () => S.simpChunk || 10000;
+// (el máximo es el capítulo entero; uno muy largo igual se parte en ~40 000 caracteres, lo que cabe en una respuesta)
+const SIMP_CHUNK = () => S.simpChunk || 40000;
 function simpChunks(paras, size = SIMP_CHUNK()){
   const chunks = []; let cur = [], len = 0, start = 0;
   const maxP = Math.max(40, Math.round(size / 60));
@@ -3064,7 +3065,7 @@ function openSettings(){
       <label class="check"><input type="checkbox" id="cSaySent" ${S.speakSent !== false ? 'checked' : ''}><span>Decir la oración al marcarla tocándola, o el trozo que seleccionas (solo eso, sin seguir leyendo)</span></label>
       <button class="btn sec" id="vTest">🔊 Probar</button></div>
     <div class="box"><h3>Simplificar</h3>
-      <div class="field"><label>Tamaño de cada parte al simplificar o traducir</label><select id="sChunk">${[[2500, '2 500 caracteres (más rápido, más cortes)'], [5000, '5 000 caracteres'], [10000, '10 000 caracteres (por defecto)'], [20000, '20 000 caracteres (casi siempre el capítulo entero)']].map(([n, l]) => `<option value="${n}" ${n === SIMP_CHUNK() ? 'selected' : ''}>${l}</option>`).join('')}</select><div class="small">Partes más grandes: menos cortes en la historia y menos instrucciones repetidas (más barato), pero cada pedido tarda más.</div></div>
+      <div class="field"><label>Tamaño de cada parte al simplificar o traducir</label><select id="sChunk">${[[2500, '2 500 caracteres (más rápido, más cortes)'], [5000, '5 000 caracteres'], [10000, '10 000 caracteres'], [40000, 'El capítulo completo (por defecto; si es muy largo, en partes de ~40 000)']].map(([n, l]) => `<option value="${n}" ${n === SIMP_CHUNK() ? 'selected' : ''}>${l}</option>`).join('')}</select><div class="small">Partes más grandes: menos cortes en la historia y menos instrucciones repetidas (más barato), pero cada pedido tarda más.</div></div>
       <div class="field"><label>Pedidos simultáneos a la API</label><select id="sPar">${[5, 10, 20, 50, 100].map(n => `<option value="${n}" ${n === SIMP_PAR() ? 'selected' : ''}>${n}${n === 50 ? ' (por defecto)' : ''}</option>`).join('')}</select>
       <label class="check"><input type="checkbox" id="cCheck" ${S.simpCheck !== false ? 'checked' : ''}><span>Revisar el nivel: después de cada parte, el modelo barato busca palabras o gramática sobre el nivel y esos párrafos se reescriben (más fiel al nivel; cuesta ~35 % más).</span></label>
       <label class="check"><input type="checkbox" id="cLearn" ${S.simpLearn === true ? 'checked' : ''}><span>Al simplificar o traducir, usar las palabras que estoy aprendiendo cada vez que tengan sentido (sin salirse del nivel), para verlas más seguido. Gasta más: la lista va en cada pedido.</span></label>
