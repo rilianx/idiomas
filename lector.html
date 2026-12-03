@@ -143,7 +143,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-03 · 90';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-03 · 91';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -2080,7 +2080,7 @@ async function simplifyBook(b, lvl, model, only = null){
   // nombres y términos fijos (una vez por versión; se guardan con ella)
   if (!b.versions[lvl].glossary) {
     job.phase = 'nombres';  refreshViews();
-    try { b.versions[lvl].glossary = await bookGlossary(b, lvl, model); await dbPut('books', b); } catch (e) { console.warn('glosario:', e.message); b.versions[lvl].glossary = []; }
+    try { b.versions[lvl].glossary = await bookGlossary(b, lvl, S.chatModel); /* (con el modelo barato: es una lista corta) */ await dbPut('books', b); } catch (e) { console.warn('glosario:', e.message); b.versions[lvl].glossary = []; }
     job.phase = '';
   }
   const terms = b.versions[lvl].glossary;
@@ -3073,7 +3073,7 @@ function openSettings(){
     <div class="box"><h3>Modelos</h3>
       <div class="field"><label>Traducir palabras al leer (cada párrafo)</label>${sel('mRead', CHAT_MODELS, S.chatModel)}</div>
       <div class="field"><label>Explicaciones (tercer toque en una palabra, selección, nivel del libro)</label>${sel('mDef', DEF_MODELS, S.defModel)}</div>
-      <div class="field"><label>Simplificar y traducir libros</label>${sel('mSimp', SIMP_MODELS, S.simpModel)}<div class="small">También se elige en la ficha de cada libro (ℹ). Se usa también para la lista de nombres y para reescribir lo que quedó sobre el nivel.</div></div>
+      <div class="field"><label>Simplificar y traducir libros</label>${sel('mSimp', SIMP_MODELS, S.simpModel)}<div class="small">También se elige en la ficha de cada libro (ℹ). Se usa también para reescribir lo que quedó sobre el nivel; la lista de nombres la hace el modelo barato.</div></div>
       <div class="field"><label>Revisar el nivel de la simplificación</label>${sel('mCheck', [...CHAT_MODELS, ...DEF_MODELS.filter(([m]) => !CHAT_MODELS.some(c => c[0] === m))], CHECK_MODEL())}<div class="small">Busca palabras y gramática sobre el nivel en cada parte. Uno barato suele bastar; uno mejor detecta más.</div></div>
       <label class="check"><input type="checkbox" id="cAuto" ${S.autoAnalyze ? 'checked' : ''}><span>Traducir por adelantado los párrafos que vas a leer (la palabra que toques ya estará lista). Si no, se traduce el párrafo al tocar una palabra.</span></label>
       <label class="check"><input type="checkbox" id="cTrTap" ${S.trOnTap !== false ? 'checked' : ''}><span>Al marcar una oración tocándola, escribir su traducción debajo (sin pedirla). Sus palabras suben igual al pasarla, salvo las que tocaste.</span></label>
