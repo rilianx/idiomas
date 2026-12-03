@@ -143,7 +143,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-03 · 89';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-03 · 90';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -1138,6 +1138,7 @@ function renderReader(){
     bk.appendChild(paraEl(p));
   });
   const end = document.createElement('div'); end.className = 'chend';
+  if (CH.live) { end.innerHTML = '<p class="busy small">Escribiéndose… (ya puedes tocar los párrafos que aparecieron)</p>'; bk.appendChild(end); v.appendChild(bk); updateInfo(); return; }
   end.innerHTML = (CH.ch < BOOK.chapters.length - 1 ? `— fin del capítulo —<div class="row" style="justify-content:center"><button class="btn" id="nextCh">Siguiente capítulo →</button></div>` : '— fin del libro —') +
     `<div class="row" style="justify-content:center;margin-top:10px"><button class="btn sec" id="exCh">🧠 Ejercicios del capítulo</button><button class="btn sec" id="kCh">📕 Este capítulo al Kindle</button>${CH.ver !== 'o' ? `<button class="btn sec" id="redoCh">↻ Rehacer este capítulo</button>` : ''}</div>`;
   bk.appendChild(end);
@@ -1961,8 +1962,8 @@ function chunkContext(paras, from, to){
 }
 // los párrafos que ya llegaron de una respuesta a medio escribir ({"paras":[{"n":1,"text":"…"},…), el último incompleto
 function liveParas(raw){
-  const out = [], re = /"text"\s*:\s*"((?:[^"\\]|\\.)*)("?)/g; let m;
-  while ((m = re.exec(raw))) { try { out.push(JSON.parse('"' + m[1].replace(/\\$/, '') + '"')); } catch (e) {} }
+  const out = [], re = /"n"\s*:\s*(\d+)\s*,\s*"text"\s*:\s*"((?:[^"\\]|\\.)*)("?)/g; let m;
+  while ((m = re.exec(raw))) { try { out.push({ n: +m[1] - 1, text: JSON.parse('"' + m[2].replace(/\\$/, '') + '"'), done: !!m[3] }); } catch (e) {} }
   return out;
 }
 async function simplifyChunk(b, ver, model, chunk, known, terms, stats, ctx = {}, onLive = null){
@@ -2032,20 +2033,37 @@ async function bookGlossary(b, ver, model){
 const SIMP_PAR = () => S.simpPar || 50;   // pedidos simultáneos al simplificar (⚙ Ajustes)
 // todos los trozos de todos los capítulos van a una sola fila, con hasta SIMP_PAR pedidos a la vez; los capítulos se
 // atienden en el orden pedido (el que estás leyendo primero) y cada uno se guarda apenas terminan sus trozos
-// mientras se prepara el capítulo que tienes abierto, se va escribiendo en pantalla a medida que llega
+// mientras se prepara el capítulo que tienes abierto, se va escribiendo en pantalla a medida que llega, y cada párrafo
+// ya completo se puede tocar, traducir y escuchar como siempre (el capítulo está «en vivo» hasta que termina)
 let LIVE_RAF = 0;
 function showLive(b, lvl, ch, c){
   if (LIVE_RAF) return;
   LIVE_RAF = requestAnimationFrame(() => {
     LIVE_RAF = 0;
-    if (BOOK?.id !== b.id || CH?.ver !== lvl || CH.ch !== ch || !CH.missing) return;
-    const ph = document.querySelector('#book .placeholder'); if (!ph) return;
-    const paras = [];
-    for (let i = 0; i < (c.live || []).length; i++) { if (!c.live[i]) break; paras.push(...c.live[i]); if (!c.results[i]) break; }
-    if (!paras.length) return;
-    let box = document.getElementById('liveBox');
-    if (!box) { box = document.createElement('div'); box.id = 'liveBox'; ph.after(box); ph.innerHTML = `<p class="small busy">Escribiéndose… (al terminar se puede tocar, traducir y leer en voz alta)</p>`; }
-    box.innerHTML = paras.map((t, i) => `<p style="font-size:var(--fs);line-height:2.15;margin:0 0 .9em;opacity:.85">${esc(t)}${i === paras.length - 1 ? ' ▍' : ''}</p>`).join('');
+    if (BOOK?.id !== b.id || CH?.ver !== lvl || CH.ch !== ch || !(CH.missing || CH.live)) return;
+    const paras = [], map = []; let part = '';
+    for (let i = 0; i < (c.live || []).length; i++) {
+      if (!c.live[i]) break;
+      for (const x of c.live[i]) { if (x.done) { paras.push(x.text); map.push(c.starts[i] + Math.max(0, x.n)); } else part = x.text; }
+      if (!c.results[i]) break;
+    }
+    if (!paras.length && !part) return;
+    const lang = verLang(BOOK, lvl), oh = new Set(c.rec.heads || []);
+    const heads = new Set(map.map((o, i) => oh.has(o) && (i === 0 || map[i - 1] !== o) ? i : -1).filter(i => i >= 0));
+    if (CH.missing) {   // primera vez: el capítulo pasa a «en vivo»
+      Object.assign(CH, { missing: false, live: true, paras: [], sents: [], heads, map: [], cuts: new Set() });
+      renderReader();
+    }
+    const bk = $('book'), end = bk?.querySelector('.chend'); if (!bk || !end) return;
+    for (let p = CH.paras.length; p < paras.length; p++) {
+      CH.paras[p] = paras[p]; CH.sents[p] = splitSents(paras[p], lang); CH.map[p] = map[p];
+      if (heads.has(p)) CH.heads.add(p);
+      bk.insertBefore(paraEl(p), end);
+    }
+    let pe = document.getElementById('livePart');
+    if (!pe) { pe = document.createElement('p'); pe.id = 'livePart'; pe.style.cssText = 'font-size:var(--fs);line-height:2.15;margin:0 0 .9em;opacity:.6'; }
+    bk.insertBefore(pe, end);   // (siempre al final, después de los párrafos ya completos)
+    pe.textContent = part ? part + ' ▍' : '▍';
   });
 }
 async function simplifyBook(b, lvl, model, only = null){
@@ -2084,7 +2102,12 @@ async function simplifyBook(b, lvl, model, only = null){
     if (BOOK?.id === b.id) BOOK.versions = fresh.versions;
     Object.assign(b, { versions: fresh.versions });
     job.doneCh++; refreshViews();
-    if (BOOK?.id === b.id && CH?.ver === lvl && CH.ch === ch && CH.missing) await openChapter(lvl, ch, CUR.p, 0);
+    if (BOOK?.id === b.id && CH?.ver === lvl && CH.ch === ch && (CH.missing || CH.live)) {
+      if (CH.live) for (let p = 0; p < Math.max(CH.paras.length, paras.length); p++) if (CH.paras[p] !== paras[p]) { const k = `${b.id}|${lvl}|${ch}|${p}`; ANA.delete(k); dbDel('ana', k).catch(() => {}); }
+      const top = $('view').scrollTop, wasLive = CH.live;
+      await openChapter(lvl, ch, CUR.p, CUR.s);
+      if (wasLive) $('view').scrollTop = top;
+    }
   };
   let next = 0, stopAll = false;
   const worker = async () => {
