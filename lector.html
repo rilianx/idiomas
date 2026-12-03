@@ -143,7 +143,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-03 · 88';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-03 · 89';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -1959,7 +1959,13 @@ function chunkContext(paras, from, to){
   for (let i = to; i < paras.length && n < 500 && after.length < 2; i++) { after.push(paras[i]); n += paras[i].length; }
   return { before: before.join('\n'), after: after.join('\n') };
 }
-async function simplifyChunk(b, ver, model, chunk, known, terms, stats, ctx = {}){
+// los párrafos que ya llegaron de una respuesta a medio escribir ({"paras":[{"n":1,"text":"…"},…), el último incompleto
+function liveParas(raw){
+  const out = [], re = /"text"\s*:\s*"((?:[^"\\]|\\.)*)("?)/g; let m;
+  while ((m = re.exec(raw))) { try { out.push(JSON.parse('"' + m[1].replace(/\\$/, '') + '"')); } catch (e) {} }
+  return out;
+}
+async function simplifyChunk(b, ver, model, chunk, known, terms, stats, ctx = {}, onLive = null){
   const lang = verLang(b, ver), lvl = verLvl(ver), sys = simpSystem(b.lang, lang, lvl);
   const head = `LIBRO: «${b.title}»${b.author ? ' de ' + b.author : ''}\nIDIOMA DE LA VERSIÓN: ${LANGS[lang].name}\nNIVEL: ${lvLabel(lang, lvl)}\n` +
     (terms?.length ? `NOMBRES Y TÉRMINOS (usa exactamente esta forma): ${glossText(terms)}\n` : '') + (known?.known ? `PALABRAS QUE EL LECTOR YA CONOCE: ${known.known}\n` : '') +
@@ -1970,7 +1976,7 @@ async function simplifyChunk(b, ver, model, chunk, known, terms, stats, ctx = {}
   let ps = null, map = null;
   for (let attempt = 0; attempt < 2 && !ps; attempt++) {
     // (leída mientras llega: con partes grandes la respuesta tarda varios minutos y así la conexión no se corta)
-    const out = await askRetry(model, sys, user, SIMP_MAP_SCHEMA, { effort: 'low', maxTokens: Math.min(64000, Math.max(20000, Math.round(chunk.join('').length * 1.8))), ms: Math.max(180000, chunk.join('').length * 45), kind: 'simplify', retries: 6, onText: () => {} });
+    const out = await askRetry(model, sys, user, SIMP_MAP_SCHEMA, { effort: 'low', maxTokens: Math.min(64000, Math.max(20000, Math.round(chunk.join('').length * 1.8))), ms: Math.max(180000, chunk.join('').length * 45), kind: 'simplify', retries: 6, onText: raw => onLive?.(liveParas(raw)) });
     const got = alignParas(out.paras, chunk.length);
     if (got) ({ ps, map } = got);
     else if (attempt === 1) { ps = chunk.slice(); map = chunk.map((_, i) => i); }
@@ -2026,6 +2032,22 @@ async function bookGlossary(b, ver, model){
 const SIMP_PAR = () => S.simpPar || 50;   // pedidos simultáneos al simplificar (⚙ Ajustes)
 // todos los trozos de todos los capítulos van a una sola fila, con hasta SIMP_PAR pedidos a la vez; los capítulos se
 // atienden en el orden pedido (el que estás leyendo primero) y cada uno se guarda apenas terminan sus trozos
+// mientras se prepara el capítulo que tienes abierto, se va escribiendo en pantalla a medida que llega
+let LIVE_RAF = 0;
+function showLive(b, lvl, ch, c){
+  if (LIVE_RAF) return;
+  LIVE_RAF = requestAnimationFrame(() => {
+    LIVE_RAF = 0;
+    if (BOOK?.id !== b.id || CH?.ver !== lvl || CH.ch !== ch || !CH.missing) return;
+    const ph = document.querySelector('#book .placeholder'); if (!ph) return;
+    const paras = [];
+    for (let i = 0; i < (c.live || []).length; i++) { if (!c.live[i]) break; paras.push(...c.live[i]); if (!c.results[i]) break; }
+    if (!paras.length) return;
+    let box = document.getElementById('liveBox');
+    if (!box) { box = document.createElement('div'); box.id = 'liveBox'; ph.after(box); ph.innerHTML = `<p class="small busy">Escribiéndose… (al terminar se puede tocar, traducir y leer en voz alta)</p>`; }
+    box.innerHTML = paras.map((t, i) => `<p style="font-size:var(--fs);line-height:2.15;margin:0 0 .9em;opacity:.85">${esc(t)}${i === paras.length - 1 ? ' ▍' : ''}</p>`).join('');
+  });
+}
 async function simplifyBook(b, lvl, model, only = null){
   const key = `${b.id}|${lvl}`;
   if (SIMP_JOBS.has(key)) return;
@@ -2069,7 +2091,7 @@ async function simplifyBook(b, lvl, model, only = null){
     while (next < tasks.length && !stopAll) {
       const t = tasks[next++], c = chapters.get(t.ch);
       if (c.failed) continue;
-      try { c.results[t.i] = await simplifyChunk(b, lvl, model, t.chunk, known, terms, job, t.ctx); }
+      try { c.results[t.i] = await simplifyChunk(b, lvl, model, t.chunk, known, terms, job, t.ctx, live => { (c.live = c.live || [])[t.i] = live; showLive(b, lvl, t.ch, c); }); }
       catch (e) {
         c.failed = true; job.failed++; job.err = errText(e);
         if (e instanceof NoKey || /clave|permiso|saldo/.test(e.message)) stopAll = true;   // no tiene sentido seguir
