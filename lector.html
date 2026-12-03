@@ -143,7 +143,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-03 · 91';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-03 · 92';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -768,6 +768,55 @@ function levelSystem(lang){
   ].join('\n');
 }
 // lo que se permite en cada nivel (lecturas graduadas)
+// instrucciones fijas para los niveles básicos (A1 y A2) en coreano, chino e inglés: qué gramática sí, qué NO,
+// el tiempo de la narración y cambios típicos (palabra difícil → simple). Se suman a las reglas generales del nivel.
+const BASIC_PACKS = {
+  ko: [
+    [ // A1 · TOPIK 1
+      '- Narración SIEMPRE en pasado cortés (-았/었어요); el presente (-아요/어요) solo dentro de los diálogos. No cambies de tiempo a mitad del texto.',
+      '- EVITA TAMBIÉN en TOPIK 1: onomatopeyas y palabras miméticas (살금살금, 똑똑, 반짝반짝, 두근두근, 살짝…), -아/어 보이다, adverbios con -게 (salvo 크게, 작게, 빨리, 천천히, 조용히, 많이, 조금, 잘), conectores escritos -어/-여 (내어, 하여: usa -고 o -아서/어서), -도록, -(으)며, -자마자, -던, -(으)ㄹ 텐데, y cualquier forma de discurso indirecto.',
+      '- Vocabulario: palabras nativas cotidianas antes que sino-coreanas abstractas. Cambia, por ejemplo: 속삭이다 → 작게 말하다; 살금살금 걷다 → 조용히 걷다; 살짝 → 조금; 상상하다 → 생각하다; 용기를 내다 → (quítalo); 용감하다 → (quítalo o 강하다); 외로움 → 혼자예요/슬퍼요; 대답하다 → 말하다; 놀라다 → (sirve); 방문하다 → 가다/오다.',
+      '- Sentimientos con lo más simple: 좋아요, 싫어요, 기뻐요, 슬퍼요, 화가 나요, 무서워요, 미안해요, 고마워요.',
+      '- AUTORREVISIÓN antes de responder: lee cada oración; si una palabra o una terminación no es de TOPIK 1, cámbiala por una más simple o quita ese detalle.'
+    ],
+    [ // A2 · TOPIK 2
+      '- Narración siempre en pasado cortés (-았/었어요); el presente solo en los diálogos.',
+      '- EVITA TAMBIÉN en TOPIK 2: onomatopeyas poco comunes, conectores escritos (-(으)며, -어/-여, -자마자, -던), -(으)ㄹ 텐데, -다니, -더니, refranes y expresiones idiomáticas. Discurso indirecto solo -다고 하다 simple, y mejor cita directa.',
+      '- Vocabulario: cambia lo literario o raro por lo común (속삭이다 → 작게 말하다; 살금살금 → 조용히; 용감하다 → 용기가 있다 o quítalo).',
+      '- AUTORREVISIÓN antes de responder: si una palabra o forma es de TOPIK 3 o más, cámbiala o quita ese detalle.'
+    ]
+  ],
+  zh: [
+    [ // A1 · HSK 1–2
+      '- Escribe en chino simplificado, con las ~300–500 palabras de HSK 1–2; prefiere palabras de dos caracteres comunes (朋友, 学校, 喜欢, 知道, 时候…).',
+      '- Gramática solo de HSK 1–2: 是, 有, 在 (+ lugar + verbo), 了 de acción terminada, 过, 吗/呢/吧, 不/没, 想/要/会/能/可以, 很 + adjetivo, 的 (posesión y modificador corto), clasificadores comunes (个, 本, 只, 件), 因为……所以……, 但是, 还是/或者, 一下, 太……了, 一起, 都/也.',
+      '- EVITA: 把, 被, 着 (salvo 看着/笑着 muy simples), complementos de resultado y de dirección complejos, 得 de grado largo, 成语 y refranes, lengua escrita o clásica (之, 而, 乃, 于, 便, 则), oraciones de más de ~12 caracteres sin pausa, y discurso indirecto (usa cita directa con comillas).',
+      '- Cambia lo literario por lo simple: 悄悄地 → 很小声地/慢慢地; 低声说 → 小声说; 勇敢 → (quítalo); 想象 → 想; 孤独 → 一个人, 不开心.',
+      '- AUTORREVISIÓN antes de responder: si una palabra o estructura no es de HSK 1–2, cámbiala o quita ese detalle.'
+    ],
+    [ // A2 · HSK 3
+      '- Chino simplificado, vocabulario de HSK 1–3 (~600–1 000 palabras).',
+      '- Gramática hasta HSK 3: además de lo básico, 把 simple, 着, 比, 得 de grado, 一边……一边……, 如果……就……, 虽然……但是……, 先……然后……, 越来越, 又……又…….',
+      '- EVITA: 被 salvo casos muy simples, 成语, lengua escrita o clásica, complementos potenciales complejos, oraciones muy largas y discurso indirecto largo.',
+      '- AUTORREVISIÓN antes de responder: si algo es de HSK 4 o más, cámbialo o quítalo.'
+    ]
+  ],
+  en: [
+    [ // A1
+      '- Narración SIEMPRE en pasado simple (walked, said); el presente solo en los diálogos.',
+      '- Gramática solo A1: presente simple y continuo, pasado simple, going to / will, can, imperativo, there is/are, and/but/because/so, preguntas simples.',
+      '- EVITA: pasado perfecto, presente perfecto, pasiva, condicionales, oraciones de relativo (who/which/that) salvo muy cortas, gerundios como sujeto, estilo indirecto (usa comillas), phrasal verbs salvo los muy comunes (get up, sit down, look at, go out, come in), modismos y vocabulario literario.',
+      '- Cambia lo literario por lo simple: tiptoed → walked quietly; whispered → said quietly; gazed/stared → looked; exclaimed/cried → said; furious → very angry; enormous → very big; lonely → alone and sad; brave → (quítalo).',
+      '- AUTORREVISIÓN antes de responder: si una palabra no está entre las ~800 más comunes del inglés, cámbiala o quita ese detalle.'
+    ],
+    [ // A2
+      '- Narración siempre en pasado simple (y pasado continuo para lo que estaba pasando).',
+      '- Gramática hasta A2: lo de A1 más pasado continuo, presente perfecto simple, comparativos y superlativos, should/must/have to, primer condicional, relativos simples con who/that, phrasal verbs comunes.',
+      '- EVITA: pasado perfecto continuo, pasiva salvo casos muy simples, segundo y tercer condicional, estilo indirecto largo, modismos y vocabulario literario o raro.',
+      '- AUTORREVISIÓN antes de responder: si una palabra o estructura es de B1 o más, cámbiala o quítala.'
+    ]
+  ]
+};
 function levelRules(lang, lvl){
   const i = lvIdx(lvl), ko = lang === 'ko';
   const words = ['las ~800 palabras más frecuentes y cotidianas (familia, casa, comida, tiempo, lugares, acciones básicas)', 'unas 1 500–2 000 palabras frecuentes', 'unas 3 000–4 000 palabras frecuentes', 'vocabulario general amplio; evita solo lo raro, literario o arcaico', 'casi todo el vocabulario; evita solo lo muy raro o arcaico', 'cualquier vocabulario, más claro que el original'][i];
@@ -793,6 +842,7 @@ function levelRules(lang, lvl){
     if (g) out.push('- ' + g);
     out.push('- Mantén el tiempo verbal de la narración fijo en todo el libro.');
   }
+  if (i <= 1 && BASIC_PACKS[lang]) out.push(...BASIC_PACKS[lang][i]);
   return out;
 }
 function simpSystem(src, lang, lvl){
@@ -816,7 +866,7 @@ function checkSystem(lang, lvl){
     `Eres evaluador de lecturas graduadas en ${LANGS[lang].name}. Revisas si unos párrafos numerados están de verdad en el nivel ${lvLabel(lang, lvl)} del MCER.`,
     'Para cada párrafo que tenga algo claramente SOBRE ese nivel, devuelve un elemento en problems: para (su número), words (las palabras demasiado difíciles para ese nivel, tal como aparecen) y grammar (las formas gramaticales demasiado difíciles, tal como aparecen). Si un párrafo está bien, no lo incluyas.',
     'No marques: nombres propios, los TÉRMINOS PERMITIDOS que vienen en el pedido, ni palabras del nivel o inferiores. Sé estricto con el nivel, pero no inventes problemas.',
-    ...levelRules(lang, lvl).filter(r => /Vocabulario|Gramática|EVITA/.test(r))
+    ...levelRules(lang, lvl).filter(r => /Vocabulario|Gramática|EVITA|Cambia|Narración/.test(r))
   ].join('\n');
 }
 
