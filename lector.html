@@ -143,7 +143,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-09 · 94';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-09 · 95';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -2045,16 +2045,6 @@ async function simplifyChunk(b, ver, model, chunk, known, terms, stats, ctx = {}
     const got = alignParas(out.paras, chunk.length);
     if (got) ({ ps, map } = got);
     else if (attempt === 1) { ps = chunk.slice(); map = chunk.map((_, i) => i); }
-  }
-  // si la respuesta no llegó hasta el final (se detuvo antes), se pide lo que falta, siguiendo desde ahí (hasta 3 veces)
-  for (let k = 0; k < 3 && map?.length && Math.max(...map) < chunk.length - 3; k++) {
-    const from = Math.max(...map) + 1, rest = chunk.slice(from), have = ps.map((t, i) => ({ n: map[i], text: t, done: true }));
-    const u2 = head + `\nCONTEXTO ANTERIOR (ya hecho: sigue con el mismo estilo):\n${ps.slice(-3).join('\n')}\n` +
-      `\nPÁRRAFOS (${rest.length}):\n` + rest.map((t, i) => `[${i + 1}] ${t}`).join('\n\n') + (ctx.after ? `\n\nCONTEXTO SIGUIENTE (original, no lo reescribas):\n${ctx.after}` : '') +
-      `\n\nIMPORTANTE: devuelve el fragmento COMPLETO, hasta el párrafo [${rest.length}].`;
-    const o2 = await askRetry(model, sys, u2, SIMP_MAP_SCHEMA, { ...opts(rest.join('').length), onText: raw => onLive?.([...have, ...liveParas(raw).map(x => ({ ...x, n: x.n + from }))]) }).catch(() => null);
-    const g2 = o2 && alignParas(o2.paras, rest.length); if (!g2) break;
-    ps.push(...g2.ps); map.push(...g2.map.map(x => x + from));
   }
   // revisión del nivel (modelo barato) y, si hay algo difícil, se reescriben solo esos párrafos (hasta 2 vueltas)
   if (S.simpCheck === false || lvIdx(lvl) >= 4) return { paras: ps, map };
