@@ -143,7 +143,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-09 · 93';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-09 · 94';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -770,6 +770,9 @@ function levelSystem(lang){
 // lo que se permite en cada nivel (lecturas graduadas)
 // las ~440 palabras base de TOPIK 1 (para que A1 en coreano no se salga del vocabulario)
 const KO_A1_WORDS = '나 저 너 우리 저희 그 누구 무엇 뭐 어디 언제 왜 어떻게 얼마 몇 이것 그것 저것 여기 거기 저기 이 아무 모두 다 혼자 같이 함께 사람 남자 여자 아이 어른 아기 친구 가족 아버지 아빠 어머니 엄마 부모님 할아버지 할머니 아들 딸 형 오빠 누나 언니 동생 남편 아내 선생님 학생 의사 아저씨 아주머니 이웃 손님 이름 나이 생일 집 방 문 창문 부엌 마당 정원 의자 책상 침대 식탁 계단 벽 바닥 지붕 불 물건 가방 책 공책 연필 편지 사진 그림 시계 전화 상자 열쇠 우산 모자 옷 신발 치마 바지 학교 교실 교회 가게 시장 병원 은행 역 길 마을 도시 시골 나라 농장 공원 숲 산 강 바다 하늘 땅 들 다리 밥 빵 물 우유 차 커피 과일 사과 고기 생선 계란 케이크 과자 음식 아침 점심 저녁 해 달 별 비 눈 바람 구름 날씨 봄 여름 가을 겨울 꽃 나무 풀 잎 돌 개 고양이 말 소 닭 새 물고기 동물 오늘 어제 내일 지금 아까 나중 낮 밤 시간 시 분 날 주 주말 년 매일 항상 자주 가끔 다시 곧 먼저 처음 마지막 오래 빨리 천천히 일찍 늦게 아직 벌써 이제 그때 동안 전 후 다음 지난 위 아래 앞 뒤 옆 안 밖 사이 가운데 근처 왼쪽 오른쪽 이쪽 저쪽 하나 둘 셋 넷 다섯 한 두 세 네 일 삼 사 오 육 칠 팔 구 십 백 천 번 명 마리 살 권 장 가다 오다 보다 듣다 먹다 마시다 자다 일어나다 앉다 서다 걷다 뛰다 살다 있다 없다 하다 되다 주다 받다 사다 팔다 만들다 쓰다 읽다 말하다 이야기하다 묻다 대답하다 부르다 웃다 울다 놀다 일하다 공부하다 배우다 가르치다 알다 모르다 생각하다 기다리다 만나다 찾다 잃다 열다 닫다 들어가다 나가다 나오다 들어오다 돌아가다 돌아오다 올라가다 내려가다 넣다 놓다 들다 잡다 입다 벗다 신다 씻다 타다 내리다 시작하다 끝나다 끝내다 도와주다 돕다 좋아하다 싫어하다 사랑하다 원하다 필요하다 보내다 가지다 가져오다 데려가다 쉬다 노래하다 춤추다 그리다 치다 보이다 들리다 믿다 잊다 기억하다 바꾸다 고르다 정하다 준비하다 걱정하다 화나다 미안하다 고맙다 감사하다 좋다 나쁘다 크다 작다 많다 적다 길다 짧다 높다 낮다 넓다 좁다 멀다 가깝다 빠르다 느리다 새롭다 오래되다 예쁘다 아름답다 멋있다 귀엽다 맛있다 맛없다 덥다 춥다 따뜻하다 시원하다 차갑다 뜨겁다 밝다 어둡다 조용하다 시끄럽다 쉽다 어렵다 재미있다 재미없다 기쁘다 슬프다 행복하다 무섭다 아프다 피곤하다 배고프다 바쁘다 괜찮다 같다 다르다 이상하다 중요하다 친절하다 착하다 깨끗하다 더럽다 하얗다 까맣다 빨갛다 파랗다 노랗다 초록색 색 아주 너무 정말 진짜 조금 많이 잘 못 더 가장 제일 또 그리고 그래서 그런데 하지만 그러면 그래도 왜냐하면 아니요 예 아 안녕 마음 생각 꿈 이야기 소리 목소리 노래 공부 숙제 질문 대답 문제 얼굴 코 입 귀 손 발 머리 머리카락 몸 기분 돈 선물';
+// las ~440 palabras base de HSK 1–2 (chino) y las ~450 más básicas del inglés (A1)
+const ZH_A1_WORDS = '我 你 您 他 她 它 我们 你们 他们 她们 大家 自己 别人 这 那 哪 这儿 那儿 哪儿 这里 那里 谁 什么 怎么 怎么样 为什么 多少 几 每 一些 有的 所有 人 男人 女人 孩子 儿子 女儿 爸爸 妈妈 父母 爷爷 奶奶 哥哥 姐姐 弟弟 妹妹 丈夫 妻子 朋友 同学 老师 学生 医生 先生 小姐 客人 邻居 名字 年纪 生日 家 家人 房子 房间 门 窗户 桌子 椅子 床 厨房 院子 花园 墙 楼 东西 书 本子 笔 信 照片 画 手表 电话 手机 电脑 电视 包 钥匙 伞 帽子 衣服 鞋 裙子 裤子 杯子 碗 盘子 学校 教室 教堂 商店 医院 银行 车站 路 村子 城市 国家 农场 公园 森林 山 河 湖 海 天 地 水 桥 机场 饭店 宾馆 饭 米饭 面包 面条 水果 苹果 肉 鱼 鸡蛋 牛奶 茶 咖啡 菜 蛋糕 早饭 午饭 晚饭 太阳 月亮 星星 雨 雪 风 云 天气 春天 夏天 秋天 冬天 花 树 草 叶子 石头 狗 猫 马 牛 鸡 鸟 动物 今天 昨天 明天 现在 以前 以后 早上 上午 中午 下午 晚上 夜里 时候 时间 点 分 小时 星期 周末 月 年 每天 常常 有时候 总是 已经 还 再 又 就 才 先 然后 最后 马上 一直 刚才 上 下 前 后 左 右 里 外 中间 旁边 上面 下面 前面 后面 里面 外面 附近 东 西 南 北 一 二 两 三 四 五 六 七 八 九 十 百 千 万 个 本 只 件 张 次 岁 块 位 些 是 有 在 去 来 回 走 跑 坐 站 看 看见 听 听见 说 说话 问 回答 叫 读 写 吃 喝 睡觉 起床 住 做 工作 学习 学 教 知道 认识 觉得 想 要 会 能 可以 喜欢 爱 希望 等 找 给 送 买 卖 开 关 进 出 进来 出去 回来 拿 放 穿 洗 打开 开始 完 帮助 帮 玩 唱歌 跳舞 笑 哭 生气 准备 告诉 让 用 带 忘记 记得 休息 见面 认为 懂 相信 打 跟 和 对 好 坏 大 小 多 少 长 短 高 矮 远 近 快 慢 新 旧 老 年轻 漂亮 好看 美 可爱 好吃 冷 热 暖和 亮 黑 白 红 黄 绿 蓝 颜色 安静 累 饿 渴 忙 高兴 快乐 难过 伤心 害怕 舒服 干净 容易 难 错 一样 不同 重要 有意思 奇怪 小心 很 太 非常 真 有点儿 一点儿 都 也 一起 不 没 没有 别 更 最 还是 或者 但是 可是 所以 因为 如果 虽然 吗 呢 吧 啊 了 过 的 得 着 心 想法 梦 话 故事 声音 歌 事情 问题 脸 眼睛 鼻子 嘴 耳朵 手 脚 头 头发 身体 钱 礼物 上帝';
+const EN_A1_WORDS = 'I you he she it we they me him her us them my your his its our their this that these those who what where when why how which here there all some any every each other another many much more most few little one nothing something everything someone anyone everyone man woman boy girl child children baby friend family father mother parents brother sister son daughter husband wife grandfather grandmother aunt uncle teacher student doctor neighbor people person name age birthday house home room door window kitchen garden yard chair table bed wall floor stairs roof thing book paper pen letter picture photo clock phone bag box key hat coat dress shirt shoes clothes cup plate bottle school class church shop store market hospital bank station road street town city village country farm park forest wood hill mountain river lake sea beach sky ground bridge island world food bread milk water tea coffee fruit apple meat fish egg cake breakfast lunch dinner sun moon star rain snow wind cloud weather spring summer autumn winter flower tree grass leaf stone dog cat horse cow bird animal today yesterday tomorrow now then later soon before after morning afternoon evening night day week weekend month year time hour minute always often sometimes never again already still yet first last next ago early late long up down in out on under over near far behind front back side left right inside outside between top bottom two three four five six seven eight nine ten hundred thousand second be have do go come see look watch hear listen say tell talk speak ask answer call read write eat drink sleep wake get sit stand walk run live make work study learn teach know think want like love need hope wait find lose give take bring buy sell open close put keep wear wash start begin stop finish help play sing dance laugh smile cry feel try use carry leave stay meet show forget remember believe understand turn move fall hold send pay cook clean draw climb jump fly swim good bad big small large short tall high low fast slow new old young pretty beautiful nice cute kind happy sad angry afraid scared tired hungry thirsty busy hot cold warm cool light dark white black red yellow green blue color quiet loud easy hard difficult wrong same different important interesting strange careful dirty sick well fine great very too really so a lot not no yes only also just maybe please thank sorry hello goodbye and but or because if heart idea dream word story voice song problem question face eye eyes nose mouth ear hand foot feet head hair body money gift present God';
 // instrucciones fijas para los niveles básicos (A1 y A2) en coreano, chino e inglés: qué gramática sí, qué NO,
 // el tiempo de la narración y cambios típicos (palabra difícil → simple). Se suman a las reglas generales del nivel.
 const BASIC_PACKS = {
@@ -796,10 +799,12 @@ const BASIC_PACKS = {
       '- Gramática solo de HSK 1–2: 是, 有, 在 (+ lugar + verbo), 了 de acción terminada, 过, 吗/呢/吧, 不/没, 想/要/会/能/可以, 很 + adjetivo, 的 (posesión y modificador corto), clasificadores comunes (个, 本, 只, 件), 因为……所以……, 但是, 还是/或者, 一下, 太……了, 一起, 都/也.',
       '- EVITA: 把, 被, 着 (salvo 看着/笑着 muy simples), complementos de resultado y de dirección complejos, 得 de grado largo, 成语 y refranes, lengua escrita o clásica (之, 而, 乃, 于, 便, 则), oraciones de más de ~12 caracteres sin pausa, y discurso indirecto (usa cita directa con comillas).',
       '- Cambia lo literario por lo simple: 悄悄地 → 很小声地/慢慢地; 低声说 → 小声说; 勇敢 → (quítalo); 想象 → 想; 孤独 → 一个人, 不开心.',
+      '- Sustantivos muy específicos (tipos de árbol, flor, tela, mueble, prenda, comida rara…) → la palabra general: 白桦树 → 树; 玫瑰 → 花; 泡泡袖 → 漂亮的衣服; 小路 → 路.',
+      '- Vocabulario base de HSK 1–2: usa SOLO estas palabras (y sus combinaciones obvias), números, nombres y los TÉRMINOS del libro. Si necesitas otra, usa la más general de la lista o quita ese detalle; como mucho 1 palabra fuera de la lista cada 3 párrafos. Lista: ' + ZH_A1_WORDS + '.',
       '- AUTORREVISIÓN antes de responder: si una palabra o estructura no es de HSK 1–2, cámbiala o quita ese detalle.'
     ],
     [ // A2 · HSK 3
-      '- Chino simplificado, vocabulario de HSK 1–3 (~600–1 000 palabras).',
+      '- Chino simplificado, vocabulario de HSK 1–3 (~600–1 000 palabras): la base de HSK 1–2 (' + ZH_A1_WORDS.split(' ').length + ' palabras como 人, 家, 去, 好…) más palabras frecuentes de HSK 3. Los sustantivos muy específicos, por el general (白桦树 → 树; 泡泡袖 → 衣服).',
       '- Gramática hasta HSK 3: además de lo básico, 把 simple, 着, 比, 得 de grado, 一边……一边……, 如果……就……, 虽然……但是……, 先……然后……, 越来越, 又……又…….',
       '- EVITA: 被 salvo casos muy simples, 成语, lengua escrita o clásica, complementos potenciales complejos, oraciones muy largas y discurso indirecto largo.',
       '- AUTORREVISIÓN antes de responder: si algo es de HSK 4 o más, cámbialo o quítalo.'
@@ -811,10 +816,13 @@ const BASIC_PACKS = {
       '- Gramática solo A1: presente simple y continuo, pasado simple, going to / will, can, imperativo, there is/are, and/but/because/so, preguntas simples.',
       '- EVITA: pasado perfecto, presente perfecto, pasiva, condicionales, oraciones de relativo (who/which/that) salvo muy cortas, gerundios como sujeto, estilo indirecto (usa comillas), phrasal verbs salvo los muy comunes (get up, sit down, look at, go out, come in), modismos y vocabulario literario.',
       '- Cambia lo literario por lo simple: tiptoed → walked quietly; whispered → said quietly; gazed/stared → looked; exclaimed/cried → said; furious → very angry; enormous → very big; lonely → alone and sad; brave → (quítalo).',
+      '- Sustantivos muy específicos (tipos de árbol, flor, tela, mueble, prenda, comida rara…) → la palabra general: birch → tree; rose → flower; puffed sleeves → a pretty dress; path/lane → road.',
+      '- Vocabulario base A1: usa SOLO estas palabras (y sus formas: plurales, -ed, -ing, -s), números, nombres y los TÉRMINOS del libro. Si necesitas otra, usa la más general de la lista o quita ese detalle; como mucho 1 palabra fuera de la lista cada 3 párrafos. Lista: ' + EN_A1_WORDS + '.',
       '- AUTORREVISIÓN antes de responder: si una palabra no está entre las ~800 más comunes del inglés, cámbiala o quita ese detalle.'
     ],
     [ // A2
       '- Narración siempre en pasado simple (y pasado continuo para lo que estaba pasando).',
+      '- Vocabulario: la base A1 (' + EN_A1_WORDS.split(' ').length + ' palabras como house, go, good, happy…) más palabras frecuentes de A2 (~1 500 en total). Los sustantivos muy específicos, por el general (birch → tree; puffed sleeves → pretty sleeves).',
       '- Gramática hasta A2: lo de A1 más pasado continuo, presente perfecto simple, comparativos y superlativos, should/must/have to, primer condicional, relativos simples con who/that, phrasal verbs comunes.',
       '- EVITA: pasado perfecto continuo, pasiva salvo casos muy simples, segundo y tercer condicional, estilo indirecto largo, modismos y vocabulario literario o raro.',
       '- AUTORREVISIÓN antes de responder: si una palabra o estructura es de B1 o más, cámbiala o quítala.'
@@ -2027,14 +2035,26 @@ async function simplifyChunk(b, ver, model, chunk, known, terms, stats, ctx = {}
     (known?.learn ? `PALABRAS QUE EL LECTOR ESTÁ APRENDIENDO (úsalas cuando tengan sentido): ${known.learn}\n` : '');
   const user = head + (ctx.before ? `\nCONTEXTO ANTERIOR (original, no lo reescribas):\n${ctx.before}\n` : '') +
     `\nPÁRRAFOS (${chunk.length}):\n` + chunk.map((t, i) => `[${i + 1}] ${t}`).join('\n\n') +
-    (ctx.after ? `\n\nCONTEXTO SIGUIENTE (original, no lo reescribas):\n${ctx.after}` : '');
+    (ctx.after ? `\n\nCONTEXTO SIGUIENTE (original, no lo reescribas):\n${ctx.after}` : '') +
+    `\n\nIMPORTANTE: devuelve el fragmento COMPLETO, hasta el párrafo [${chunk.length}]; no te detengas antes ni resumas el final.`;
+  const opts = len => ({ effort: 'low', maxTokens: Math.min(64000, Math.max(20000, Math.round(len * 1.8))), ms: Math.max(180000, len * 45), kind: 'simplify', retries: 6 });
   let ps = null, map = null;
   for (let attempt = 0; attempt < 2 && !ps; attempt++) {
     // (leída mientras llega: con partes grandes la respuesta tarda varios minutos y así la conexión no se corta)
-    const out = await askRetry(model, sys, user, SIMP_MAP_SCHEMA, { effort: 'low', maxTokens: Math.min(64000, Math.max(20000, Math.round(chunk.join('').length * 1.8))), ms: Math.max(180000, chunk.join('').length * 45), kind: 'simplify', retries: 6, onText: raw => onLive?.(liveParas(raw)) });
+    const out = await askRetry(model, sys, user, SIMP_MAP_SCHEMA, { ...opts(chunk.join('').length), onText: raw => onLive?.(liveParas(raw)) });
     const got = alignParas(out.paras, chunk.length);
     if (got) ({ ps, map } = got);
     else if (attempt === 1) { ps = chunk.slice(); map = chunk.map((_, i) => i); }
+  }
+  // si la respuesta no llegó hasta el final (se detuvo antes), se pide lo que falta, siguiendo desde ahí (hasta 3 veces)
+  for (let k = 0; k < 3 && map?.length && Math.max(...map) < chunk.length - 3; k++) {
+    const from = Math.max(...map) + 1, rest = chunk.slice(from), have = ps.map((t, i) => ({ n: map[i], text: t, done: true }));
+    const u2 = head + `\nCONTEXTO ANTERIOR (ya hecho: sigue con el mismo estilo):\n${ps.slice(-3).join('\n')}\n` +
+      `\nPÁRRAFOS (${rest.length}):\n` + rest.map((t, i) => `[${i + 1}] ${t}`).join('\n\n') + (ctx.after ? `\n\nCONTEXTO SIGUIENTE (original, no lo reescribas):\n${ctx.after}` : '') +
+      `\n\nIMPORTANTE: devuelve el fragmento COMPLETO, hasta el párrafo [${rest.length}].`;
+    const o2 = await askRetry(model, sys, u2, SIMP_MAP_SCHEMA, { ...opts(rest.join('').length), onText: raw => onLive?.([...have, ...liveParas(raw).map(x => ({ ...x, n: x.n + from }))]) }).catch(() => null);
+    const g2 = o2 && alignParas(o2.paras, rest.length); if (!g2) break;
+    ps.push(...g2.ps); map.push(...g2.map.map(x => x + from));
   }
   // revisión del nivel (modelo barato) y, si hay algo difícil, se reescriben solo esos párrafos (hasta 2 vueltas)
   if (S.simpCheck === false || lvIdx(lvl) >= 4) return { paras: ps, map };
