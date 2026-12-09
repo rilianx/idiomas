@@ -143,7 +143,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-03 · 92';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-09 · 93';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -768,21 +768,25 @@ function levelSystem(lang){
   ].join('\n');
 }
 // lo que se permite en cada nivel (lecturas graduadas)
+// las ~440 palabras base de TOPIK 1 (para que A1 en coreano no se salga del vocabulario)
+const KO_A1_WORDS = '나 저 너 우리 저희 그 누구 무엇 뭐 어디 언제 왜 어떻게 얼마 몇 이것 그것 저것 여기 거기 저기 이 아무 모두 다 혼자 같이 함께 사람 남자 여자 아이 어른 아기 친구 가족 아버지 아빠 어머니 엄마 부모님 할아버지 할머니 아들 딸 형 오빠 누나 언니 동생 남편 아내 선생님 학생 의사 아저씨 아주머니 이웃 손님 이름 나이 생일 집 방 문 창문 부엌 마당 정원 의자 책상 침대 식탁 계단 벽 바닥 지붕 불 물건 가방 책 공책 연필 편지 사진 그림 시계 전화 상자 열쇠 우산 모자 옷 신발 치마 바지 학교 교실 교회 가게 시장 병원 은행 역 길 마을 도시 시골 나라 농장 공원 숲 산 강 바다 하늘 땅 들 다리 밥 빵 물 우유 차 커피 과일 사과 고기 생선 계란 케이크 과자 음식 아침 점심 저녁 해 달 별 비 눈 바람 구름 날씨 봄 여름 가을 겨울 꽃 나무 풀 잎 돌 개 고양이 말 소 닭 새 물고기 동물 오늘 어제 내일 지금 아까 나중 낮 밤 시간 시 분 날 주 주말 년 매일 항상 자주 가끔 다시 곧 먼저 처음 마지막 오래 빨리 천천히 일찍 늦게 아직 벌써 이제 그때 동안 전 후 다음 지난 위 아래 앞 뒤 옆 안 밖 사이 가운데 근처 왼쪽 오른쪽 이쪽 저쪽 하나 둘 셋 넷 다섯 한 두 세 네 일 삼 사 오 육 칠 팔 구 십 백 천 번 명 마리 살 권 장 가다 오다 보다 듣다 먹다 마시다 자다 일어나다 앉다 서다 걷다 뛰다 살다 있다 없다 하다 되다 주다 받다 사다 팔다 만들다 쓰다 읽다 말하다 이야기하다 묻다 대답하다 부르다 웃다 울다 놀다 일하다 공부하다 배우다 가르치다 알다 모르다 생각하다 기다리다 만나다 찾다 잃다 열다 닫다 들어가다 나가다 나오다 들어오다 돌아가다 돌아오다 올라가다 내려가다 넣다 놓다 들다 잡다 입다 벗다 신다 씻다 타다 내리다 시작하다 끝나다 끝내다 도와주다 돕다 좋아하다 싫어하다 사랑하다 원하다 필요하다 보내다 가지다 가져오다 데려가다 쉬다 노래하다 춤추다 그리다 치다 보이다 들리다 믿다 잊다 기억하다 바꾸다 고르다 정하다 준비하다 걱정하다 화나다 미안하다 고맙다 감사하다 좋다 나쁘다 크다 작다 많다 적다 길다 짧다 높다 낮다 넓다 좁다 멀다 가깝다 빠르다 느리다 새롭다 오래되다 예쁘다 아름답다 멋있다 귀엽다 맛있다 맛없다 덥다 춥다 따뜻하다 시원하다 차갑다 뜨겁다 밝다 어둡다 조용하다 시끄럽다 쉽다 어렵다 재미있다 재미없다 기쁘다 슬프다 행복하다 무섭다 아프다 피곤하다 배고프다 바쁘다 괜찮다 같다 다르다 이상하다 중요하다 친절하다 착하다 깨끗하다 더럽다 하얗다 까맣다 빨갛다 파랗다 노랗다 초록색 색 아주 너무 정말 진짜 조금 많이 잘 못 더 가장 제일 또 그리고 그래서 그런데 하지만 그러면 그래도 왜냐하면 아니요 예 아 안녕 마음 생각 꿈 이야기 소리 목소리 노래 공부 숙제 질문 대답 문제 얼굴 코 입 귀 손 발 머리 머리카락 몸 기분 돈 선물';
 // instrucciones fijas para los niveles básicos (A1 y A2) en coreano, chino e inglés: qué gramática sí, qué NO,
 // el tiempo de la narración y cambios típicos (palabra difícil → simple). Se suman a las reglas generales del nivel.
 const BASIC_PACKS = {
   ko: [
     [ // A1 · TOPIK 1
       '- Narración SIEMPRE en pasado cortés (-았/었어요); el presente (-아요/어요) solo dentro de los diálogos. No cambies de tiempo a mitad del texto.',
+      '- Sustantivos muy específicos (tipos de árbol, flor, tela, mueble, prenda, comida rara…) → la palabra general: 자작나무 → 나무; 장미 → 꽃; 퍼프 소매 → 옷; 오솔길 → 길.',
       '- EVITA TAMBIÉN en TOPIK 1: onomatopeyas y palabras miméticas (살금살금, 똑똑, 반짝반짝, 두근두근, 살짝…), -아/어 보이다, adverbios con -게 (salvo 크게, 작게, 빨리, 천천히, 조용히, 많이, 조금, 잘), conectores escritos -어/-여 (내어, 하여: usa -고 o -아서/어서), -도록, -(으)며, -자마자, -던, -(으)ㄹ 텐데, y cualquier forma de discurso indirecto.',
       '- Vocabulario: palabras nativas cotidianas antes que sino-coreanas abstractas. Cambia, por ejemplo: 속삭이다 → 작게 말하다; 살금살금 걷다 → 조용히 걷다; 살짝 → 조금; 상상하다 → 생각하다; 용기를 내다 → (quítalo); 용감하다 → (quítalo o 강하다); 외로움 → 혼자예요/슬퍼요; 대답하다 → 말하다; 놀라다 → (sirve); 방문하다 → 가다/오다.',
       '- Sentimientos con lo más simple: 좋아요, 싫어요, 기뻐요, 슬퍼요, 화가 나요, 무서워요, 미안해요, 고마워요.',
+      '- Vocabulario base de TOPIK 1: usa SOLO estas palabras (y sus formas), números, nombres y los TÉRMINOS del libro. Si necesitas otra, usa la más general de la lista (자작나무 → 나무; 호수 → 물 o 큰 물; 퍼프 소매 → 예쁜 옷; 관심이 없다 → 안 좋아해요) o quita ese detalle; como mucho 1 palabra fuera de la lista cada 3 párrafos. Lista: ' + KO_A1_WORDS + '.',
       '- AUTORREVISIÓN antes de responder: lee cada oración; si una palabra o una terminación no es de TOPIK 1, cámbiala por una más simple o quita ese detalle.'
     ],
     [ // A2 · TOPIK 2
       '- Narración siempre en pasado cortés (-았/었어요); el presente solo en los diálogos.',
       '- EVITA TAMBIÉN en TOPIK 2: onomatopeyas poco comunes, conectores escritos (-(으)며, -어/-여, -자마자, -던), -(으)ㄹ 텐데, -다니, -더니, refranes y expresiones idiomáticas. Discurso indirecto solo -다고 하다 simple, y mejor cita directa.',
-      '- Vocabulario: cambia lo literario o raro por lo común (속삭이다 → 작게 말하다; 살금살금 → 조용히; 용감하다 → 용기가 있다 o quítalo).',
+      '- Vocabulario: la base de TOPIK 1 (' + KO_A1_WORDS.split(' ').length + ' palabras como 사람, 집, 가다, 좋다…) más palabras frecuentes de TOPIK 2. Cambia lo literario o raro por lo común (속삭이다 → 작게 말하다; 살금살금 → 조용히; 용감하다 → 용기가 있다 o quítalo) y los sustantivos muy específicos por el general (자작나무 → 나무; 퍼프 소매 → 옷 소매 o 예쁜 옷).',
       '- AUTORREVISIÓN antes de responder: si una palabra o forma es de TOPIK 3 o más, cámbiala o quita ese detalle.'
     ]
   ],
