@@ -121,6 +121,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
   <button class="big" id="pPlay" title="Leer en voz alta (espacio)">▶</button>
   <button class="ib" id="pNext" title="Siguiente oración (→)">⏭</button>
   <button class="ib" id="pRate" title="Velocidad de la voz">1×</button>
+  <button class="ib" id="pMute" title="Sin sonido: Leamos no habla y no corta la música de otras apps">🔊</button>
   <button class="ib" id="pTr" title="Explicar en detalle la oración marcada (T)">🎓<span class="lbl">Detalle</span></button>
   <button class="ib" id="pOrig" title="Ver el párrafo original" hidden>¶<span class="lbl">Original</span></button>
   <span class="grow" id="pInfo"></span>
@@ -143,7 +144,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-09 · 95';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-09 · 96';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -1430,7 +1431,7 @@ async function cloudAudio(text, lang = LANG()){
 }
 // decir algo suelto (una palabra tocada, un ejemplo de la ficha)
 async function sayText(text, lang = LANG(), rate = S.rate){
-  if (!text) return;
+  if (!text || S.mute) return;   // (sin sonido: no se toca el audio, así no se corta lo que suena en otras apps)
   if (cloudOn()) {
     try { const url = await cloudAudio(text, lang); WORD_AUDIO.ontimeupdate = null; WORD_AUDIO.src = url; WORD_AUDIO.playbackRate = rate; await WORD_AUDIO.play(); return; }
     catch (e) { console.warn('voz OpenAI:', e.message); }
@@ -1441,7 +1442,7 @@ function speakWord(text){ if (!PLAY) sayText(text); }
 // decir solo una oración (al marcarla tocándola), sin seguir leyendo. Con la voz de Edge se usa el audio del párrafo
 // (el mismo que al leer, y queda guardado): suena desde su primera palabra hasta la siguiente oración.
 async function saySentence(p, s){
-  if (PLAY || !CH || CH.missing) return;
+  if (S.mute || PLAY || !CH || CH.missing) return;
   const text = sentText(p, s).trim(); if (!/[\p{L}\p{N}]/u.test(text)) return;
   if (cloudOn() && S.ttsProv === 'edge') {
     try {
@@ -1472,6 +1473,7 @@ function setFrom(p, si, off){
   if (FROM) findWord(p, si, off)?.classList.add('from');
 }
 async function play(){
+  if (S.mute) { toast('Estás sin sonido (🔇): tócalo para volver a escuchar.'); return; }
   if (!cloudOn() && !('speechSynthesis' in window)) { toast('Este navegador no puede leer en voz alta.'); return; }
   if (!CH || CH.missing) return;
   if (FROM) { const f = FROM; setCursor(f.p, f.si); START_OFF = f.off; }
@@ -1610,6 +1612,14 @@ setInterval(() => {
   if (u._s && Date.now() - u._s > 1000) advanceAfter(u);
   else if (!u._s && Date.now() - u._t > 5000) { if (u._retried) advanceAfter(u); else { u._retried = true; u._t = Date.now(); speechSynthesis.cancel(); speechSynthesis.speak(u); } }
 }, 1000);
+// sin sonido: Leamos no reproduce nada (ni la lectura, ni las palabras ni las oraciones), así el celular no corta
+// ni baja la música o el podcast de otra app. Se guarda.
+function updateMute(){ const b = $('pMute'); if (b) { b.textContent = S.mute ? '🔇' : '🔊'; b.classList.toggle('on', !!S.mute); } }
+$('pMute').onclick = () => {
+  S.mute = !S.mute; saveSet(); updateMute();
+  if (S.mute) { stop(); WORD_AUDIO.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); toast('Sin sonido: Leamos no habla y no corta la música de otras apps.'); }
+};
+updateMute();
 function updatePlay(){ $('pPlay').textContent = PLAY ? '⏸' : '▶'; }
 
 /* ---------- traducción y párrafo original de la oración actual ---------- */
