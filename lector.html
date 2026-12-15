@@ -144,7 +144,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-09 · 96';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-15 · 97';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -2007,10 +2007,13 @@ function knownWordsHint(lang){
   const d = lang === DLANG ? DICT : load(dictKey(lang), {});
   return Object.values(d).filter(e => scoreOf(e) >= 50 && !SKIP_POS.has(e.pos)).sort((a, b) => (b.last || 0) - (a.last || 0)).slice(0, 250).map(e => e.lemma).join(', ');
 }
-// las que estás aprendiendo (consultadas, sin llegar a 100 %): al simplificar se prefieren cuando encajan (opcional)
+// las que estás aprendiendo (consultadas, sin llegar a 100 %): al simplificar se prefieren cuando encajan (opcional).
+// Van como mucho 40, primero las más cerca de aprenderse (mayor %; a igual %, las vistas más recientemente)
+const LEARN_HINT_MAX = 40;
 function learningWordsHint(lang){
   const d = lang === DLANG ? DICT : load(dictKey(lang), {});
-  return Object.values(d).filter(e => e.srs && !SKIP_POS.has(e.pos) && scoreOf(e) < 100 && !isNewWord(e)).sort((a, b) => (b.last || 0) - (a.last || 0)).slice(0, 150).map(e => e.lemma).join(', ');
+  return Object.values(d).filter(e => e.srs && !SKIP_POS.has(e.pos) && scoreOf(e) < 100 && !isNewWord(e))
+    .sort((a, b) => scoreOf(b) - scoreOf(a) || (b.last || 0) - (a.last || 0)).slice(0, LEARN_HINT_MAX).map(e => e.lemma).join(', ');
 }
 const glossText = terms => (terms || []).map(t => `${t.src} → ${t.dst}${t.note ? ' (' + t.note + ')' : ''}`).join('; ');
 // un capítulo en partes (se simplifican en paralelo): hasta SIMP_CHUNK caracteres (⚙ Ajustes; antes eran 2500).
