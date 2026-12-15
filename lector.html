@@ -144,7 +144,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-15 · 98';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-15 · 99';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -941,9 +941,10 @@ async function openChapter(ver, ch, p, s = 0, orig = false){
     const o = await dbGet('text', `${BOOK.id}|${ch}`);
     if (o && (CH.map || o.paras.length === CH.paras.length)) for (const c of simpChunks(o.paras, rec.chunk || 2500).slice(1)) { const i = CH.paras.findIndex((_, k) => origOf(k) >= c.start); if (i > 0) CH.cuts.add(i); }
   }
-  // en una versión simplificada, se simplifican solos este capítulo y el siguiente
+  // en una versión simplificada, se prepara solo este capítulo (uno a la vez, al llegar a él: así el repaso usa las
+  // palabras que te tocan justo entonces); se va escribiendo en pantalla y se puede leer mientras llega
   if (ver !== 'o') {
-    const v = BOOK.versions[ver], need = [ch, ch + 1].filter(i => i < BOOK.chapters.length && !v.done?.[i]);
+    const v = BOOK.versions[ver], need = [ch].filter(i => !v.done?.[i]);
     if (need.length && KEYS[provOf(v.model || S.simpModel)]) simplifyBook(BOOK, ver, v.model || S.simpModel, need);
   }
   renderReader();
@@ -2835,7 +2836,7 @@ async function drawBook(id){
       <div class="bar"><i style="width:${job && job.totalParts ? 100 * job.doneParts / job.totalParts : 100 * d / b.chapters.length}%"></i></div>
       <div class="row" style="margin-top:6px"><button class="btn sec" data-readv="${lvl}">Leer</button>${!job && v.done?.[curCh] ? `<button class="btn sec" data-redoch="${lvl}">↻ Rehacer el capítulo ${curCh + 1}</button>` : ''}<button class="btn sec" data-del="${lvl}">Borrar</button></div></div>`;
   }
-  h += `<p class="small">Reescribe cada párrafo con vocabulario y gramática del nivel elegido, sin cambiar la historia: en el mismo idioma (simplificar) o en otro (traducir y adaptar). Normalmente queda un párrafo por cada uno del original, pero el modelo puede juntar o dividir párrafos si la escena se entiende mejor; cada uno sabe de qué párrafos originales viene (en la lectura, ¶ muestra el original). Se va haciendo capítulo a capítulo mientras lees: el que abres y el siguiente, cada uno en un solo pedido.</p>
+  h += `<p class="small">Reescribe cada párrafo con vocabulario y gramática del nivel elegido, sin cambiar la historia: en el mismo idioma (simplificar) o en otro (traducir y adaptar). Normalmente queda un párrafo por cada uno del original, pero el modelo puede juntar o dividir párrafos si la escena se entiende mejor; cada uno sabe de qué párrafos originales viene (en la lectura, ¶ muestra el original). Se va haciendo capítulo a capítulo mientras lees: al abrir uno, se prepara ese (en un solo pedido) y se va escribiendo en pantalla.</p>
     <div class="field"><label>Idioma</label><select id="bTl">${Object.entries(LANGS).map(([k, L]) => `<option value="${k}" ${k === tl ? 'selected' : ''}>${L.native} · ${L.name}${k === lang ? ' (el del libro)' : ''}</option>`).join('')}</select></div>
     <div class="field"><label>Nivel</label><select id="bTgt">${CEFR.map(c => `<option value="${c}" ${c === tgt ? 'selected' : ''}>${esc(lvLabel(tl, c))}</option>`).join('')}</select></div>
     <div class="field"><label>Modelo para ${trn ? 'traducir' : 'simplificar'}</label><select id="bModel">${SIMP_MODELS.map(([m, l]) => `<option value="${m}" ${m === S.simpModel ? 'selected' : ''}>${esc(l)} · ${cost(m)} por capítulo</option>`).join('')}</select></div>
