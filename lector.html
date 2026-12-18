@@ -144,7 +144,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-18 · 100';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-18 · 101';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -774,88 +774,68 @@ const KO_A1_WORDS = '나 저 너 우리 저희 그 누구 무엇 뭐 어디 언�
 // las ~440 palabras base de HSK 1–2 (chino) y las ~450 más básicas del inglés (A1)
 const ZH_A1_WORDS = '我 你 您 他 她 它 我们 你们 他们 她们 大家 自己 别人 这 那 哪 这儿 那儿 哪儿 这里 那里 谁 什么 怎么 怎么样 为什么 多少 几 每 一些 有的 所有 人 男人 女人 孩子 儿子 女儿 爸爸 妈妈 父母 爷爷 奶奶 哥哥 姐姐 弟弟 妹妹 丈夫 妻子 朋友 同学 老师 学生 医生 先生 小姐 客人 邻居 名字 年纪 生日 家 家人 房子 房间 门 窗户 桌子 椅子 床 厨房 院子 花园 墙 楼 东西 书 本子 笔 信 照片 画 手表 电话 手机 电脑 电视 包 钥匙 伞 帽子 衣服 鞋 裙子 裤子 杯子 碗 盘子 学校 教室 教堂 商店 医院 银行 车站 路 村子 城市 国家 农场 公园 森林 山 河 湖 海 天 地 水 桥 机场 饭店 宾馆 饭 米饭 面包 面条 水果 苹果 肉 鱼 鸡蛋 牛奶 茶 咖啡 菜 蛋糕 早饭 午饭 晚饭 太阳 月亮 星星 雨 雪 风 云 天气 春天 夏天 秋天 冬天 花 树 草 叶子 石头 狗 猫 马 牛 鸡 鸟 动物 今天 昨天 明天 现在 以前 以后 早上 上午 中午 下午 晚上 夜里 时候 时间 点 分 小时 星期 周末 月 年 每天 常常 有时候 总是 已经 还 再 又 就 才 先 然后 最后 马上 一直 刚才 上 下 前 后 左 右 里 外 中间 旁边 上面 下面 前面 后面 里面 外面 附近 东 西 南 北 一 二 两 三 四 五 六 七 八 九 十 百 千 万 个 本 只 件 张 次 岁 块 位 些 是 有 在 去 来 回 走 跑 坐 站 看 看见 听 听见 说 说话 问 回答 叫 读 写 吃 喝 睡觉 起床 住 做 工作 学习 学 教 知道 认识 觉得 想 要 会 能 可以 喜欢 爱 希望 等 找 给 送 买 卖 开 关 进 出 进来 出去 回来 拿 放 穿 洗 打开 开始 完 帮助 帮 玩 唱歌 跳舞 笑 哭 生气 准备 告诉 让 用 带 忘记 记得 休息 见面 认为 懂 相信 打 跟 和 对 好 坏 大 小 多 少 长 短 高 矮 远 近 快 慢 新 旧 老 年轻 漂亮 好看 美 可爱 好吃 冷 热 暖和 亮 黑 白 红 黄 绿 蓝 颜色 安静 累 饿 渴 忙 高兴 快乐 难过 伤心 害怕 舒服 干净 容易 难 错 一样 不同 重要 有意思 奇怪 小心 很 太 非常 真 有点儿 一点儿 都 也 一起 不 没 没有 别 更 最 还是 或者 但是 可是 所以 因为 如果 虽然 吗 呢 吧 啊 了 过 的 得 着 心 想法 梦 话 故事 声音 歌 事情 问题 脸 眼睛 鼻子 嘴 耳朵 手 脚 头 头发 身体 钱 礼物 上帝';
 const EN_A1_WORDS = 'I you he she it we they me him her us them my your his its our their this that these those who what where when why how which here there all some any every each other another many much more most few little one nothing something everything someone anyone everyone man woman boy girl child children baby friend family father mother parents brother sister son daughter husband wife grandfather grandmother aunt uncle teacher student doctor neighbor people person name age birthday house home room door window kitchen garden yard chair table bed wall floor stairs roof thing book paper pen letter picture photo clock phone bag box key hat coat dress shirt shoes clothes cup plate bottle school class church shop store market hospital bank station road street town city village country farm park forest wood hill mountain river lake sea beach sky ground bridge island world food bread milk water tea coffee fruit apple meat fish egg cake breakfast lunch dinner sun moon star rain snow wind cloud weather spring summer autumn winter flower tree grass leaf stone dog cat horse cow bird animal today yesterday tomorrow now then later soon before after morning afternoon evening night day week weekend month year time hour minute always often sometimes never again already still yet first last next ago early late long up down in out on under over near far behind front back side left right inside outside between top bottom two three four five six seven eight nine ten hundred thousand second be have do go come see look watch hear listen say tell talk speak ask answer call read write eat drink sleep wake get sit stand walk run live make work study learn teach know think want like love need hope wait find lose give take bring buy sell open close put keep wear wash start begin stop finish help play sing dance laugh smile cry feel try use carry leave stay meet show forget remember believe understand turn move fall hold send pay cook clean draw climb jump fly swim good bad big small large short tall high low fast slow new old young pretty beautiful nice cute kind happy sad angry afraid scared tired hungry thirsty busy hot cold warm cool light dark white black red yellow green blue color quiet loud easy hard difficult wrong same different important interesting strange careful dirty sick well fine great very too really so a lot not no yes only also just maybe please thank sorry hello goodbye and but or because if heart idea dream word story voice song problem question face eye eyes nose mouth ear hand foot feet head hair body money gift present God';
-// instrucciones fijas para los niveles básicos (A1 y A2) en coreano, chino e inglés: qué gramática sí, qué NO,
-// el tiempo de la narración y cambios típicos (palabra difícil → simple). Se suman a las reglas generales del nivel.
-const BASIC_PACKS = {
+// las reglas de cada nivel, una por tema (vocabulario, gramática, estilo, oraciones, qué quitar, autorrevisión), sin
+// repetirse. A1 y A2 en coreano, chino e inglés tienen reglas fijas más precisas (BASIC); el resto, las generales.
+const LIST_RULE = 'Usa SOLO las palabras de esta lista (y sus formas), más las de las listas del pedido y los números; si necesitas otra, usa la más general de la lista o quita ese detalle (como mucho 1 palabra fuera de la lista cada 3 párrafos). Lista: ';
+const BASIC = {
   ko: [
-    [ // A1 · TOPIK 1
-      '- Narración SIEMPRE en pasado cortés (-았/었어요); el presente (-아요/어요) solo dentro de los diálogos. No cambies de tiempo a mitad del texto.',
-      '- Sustantivos muy específicos (tipos de árbol, flor, tela, mueble, prenda, comida rara…) → la palabra general: 자작나무 → 나무; 장미 → 꽃; 퍼프 소매 → 옷; 오솔길 → 길.',
-      '- EVITA TAMBIÉN en TOPIK 1: onomatopeyas y palabras miméticas (살금살금, 똑똑, 반짝반짝, 두근두근, 살짝…), -아/어 보이다, adverbios con -게 (salvo 크게, 작게, 빨리, 천천히, 조용히, 많이, 조금, 잘), conectores escritos -어/-여 (내어, 하여: usa -고 o -아서/어서), -도록, -(으)며, -자마자, -던, -(으)ㄹ 텐데, y cualquier forma de discurso indirecto.',
-      '- Vocabulario: palabras nativas cotidianas antes que sino-coreanas abstractas. Cambia, por ejemplo: 속삭이다 → 작게 말하다; 살금살금 걷다 → 조용히 걷다; 살짝 → 조금; 상상하다 → 생각하다; 용기를 내다 → (quítalo); 용감하다 → (quítalo o 강하다); 외로움 → 혼자예요/슬퍼요; 대답하다 → 말하다; 놀라다 → (sirve); 방문하다 → 가다/오다.',
-      '- Sentimientos con lo más simple: 좋아요, 싫어요, 기뻐요, 슬퍼요, 화가 나요, 무서워요, 미안해요, 고마워요.',
-      '- Vocabulario base de TOPIK 1: usa SOLO estas palabras (y sus formas), más lo que viene aparte en el pedido: los NOMBRES Y TÉRMINOS del libro, las PALABRAS QUE EL LECTOR YA CONOCE y las de REPASO (esas tres listas también están permitidas), y los números. Cualquier otra palabra cuenta como «fuera de la lista». Si necesitas otra, usa la más general de la lista (자작나무 → 나무; 호수 → 물 o 큰 물; 퍼프 소매 → 예쁜 옷; 관심이 없다 → 안 좋아해요) o quita ese detalle; como mucho 1 palabra fuera de la lista cada 3 párrafos. Lista: ' + KO_A1_WORDS + '.',
-      '- AUTORREVISIÓN antes de responder: lee cada oración; si una palabra o una terminación no es de TOPIK 1, cámbiala por una más simple o quita ese detalle.'
-    ],
-    [ // A2 · TOPIK 2
-      '- Narración siempre en pasado cortés (-았/었어요); el presente solo en los diálogos.',
-      '- EVITA TAMBIÉN en TOPIK 2: onomatopeyas poco comunes, conectores escritos (-(으)며, -어/-여, -자마자, -던), -(으)ㄹ 텐데, -다니, -더니, refranes y expresiones idiomáticas. Discurso indirecto solo -다고 하다 simple, y mejor cita directa.',
-      '- Vocabulario: la base de TOPIK 1 (' + KO_A1_WORDS.split(' ').length + ' palabras como 사람, 집, 가다, 좋다…) más palabras frecuentes de TOPIK 2. Cambia lo literario o raro por lo común (속삭이다 → 작게 말하다; 살금살금 → 조용히; 용감하다 → 용기가 있다 o quítalo) y los sustantivos muy específicos por el general (자작나무 → 나무; 퍼프 소매 → 옷 소매 o 예쁜 옷).',
-      '- AUTORREVISIÓN antes de responder: si una palabra o forma es de TOPIK 3 o más, cámbiala o quita ese detalle.'
-    ]
+    { // A1 · TOPIK 1
+      vocab: () => 'TOPIK 1. ' + LIST_RULE + KO_A1_WORDS + '. Palabras nativas cotidianas antes que sino-coreanas abstractas; sustantivos específicos → el general; sentimientos con lo más simple (좋아요, 싫어요, 기뻐요, 슬퍼요, 화가 나요, 무서워요). Ejemplos: 자작나무 → 나무; 호수 → 물; 퍼프 소매 → 예쁜 옷; 속삭이다 → 작게 말하다; 살금살금 걷다 → 조용히 걷다; 살짝 → 조금; 상상하다 → 생각하다; 관심이 없다 → 안 좋아해요; 용기를 내다, 용감하다 → quítalo.',
+      grammar: 'solo TOPIK 1: -아요/어요, -았/었어요, -(으)ㄹ 거예요, -고, -지만, -아서/어서 (causa), -(으)러 가다, -고 싶다, -(으)세요, 안/못, -(으)ㄹ 수 있다/없다, -지 마세요, -고 있다 y las partículas básicas; modificadores (-는/-(으)ㄴ) solo muy cortos, uno por oración. EVITA: onomatopeyas (살금살금, 똑똑, 반짝반짝…), -아/어 보이다, -게 como adverbio (salvo 크게, 작게, 빨리, 천천히, 조용히, 많이, 조금, 잘), conectores escritos (-어/-여 como 내어, -(으)며, -도록, -자마자, -던), -(으)ㄹ 텐데, -(으)ㄹ지도 모르다, -곤 하다, -(으)ㄹ 뻔하다, -듯이, -더라도 y el discurso indirecto (-다고 하다: usa cita directa con comillas).',
+      style: 'narración siempre en pasado cortés (-았/었어요; p. ej. «마릴라는 부엌에 있었어요»), el presente solo en los diálogos; cada personaje con el mismo registro en todo el libro.'
+    },
+    { // A2 · TOPIK 2
+      vocab: () => 'TOPIK 1–2: la base de TOPIK 1 (' + KO_A1_WORDS.split(' ').length + ' palabras como 사람, 집, 가다, 좋다…) más palabras frecuentes de TOPIK 2. Lo literario o raro → lo común; sustantivos específicos → el general. Ejemplos: 속삭이다 → 작게 말하다; 살금살금 → 조용히; 자작나무 → 나무; 용감하다 → 용기가 있다 o quítalo.',
+      grammar: 'hasta TOPIK 2: lo de TOPIK 1 más -는/-(으)ㄴ/-(으)ㄹ como modificador simple, -(으)면, -기 때문에, -(으)니까, -는데, -(으)ㄴ 후에, -기 전에, -(으)ㄹ 때, -아야/어야 하다, -게 되다, -는 것, -(으)ㄴ 적이 있다, -아/어 보이다. EVITA: conectores escritos (-(으)며, -어/-여, -자마자, -던), -(으)ㄹ 텐데, -다니, -더니, -곤 하다, -듯이, refranes y expresiones idiomáticas; discurso indirecto solo -다고 하다 simple (mejor cita directa).',
+      style: 'narración siempre en pasado cortés (-았/었어요), el presente solo en los diálogos; cada personaje con el mismo registro.'
+    }
   ],
   zh: [
-    [ // A1 · HSK 1–2
-      '- Escribe en chino simplificado, con las ~300–500 palabras de HSK 1–2; prefiere palabras de dos caracteres comunes (朋友, 学校, 喜欢, 知道, 时候…).',
-      '- Gramática solo de HSK 1–2: 是, 有, 在 (+ lugar + verbo), 了 de acción terminada, 过, 吗/呢/吧, 不/没, 想/要/会/能/可以, 很 + adjetivo, 的 (posesión y modificador corto), clasificadores comunes (个, 本, 只, 件), 因为……所以……, 但是, 还是/或者, 一下, 太……了, 一起, 都/也.',
-      '- EVITA: 把, 被, 着 (salvo 看着/笑着 muy simples), complementos de resultado y de dirección complejos, 得 de grado largo, 成语 y refranes, lengua escrita o clásica (之, 而, 乃, 于, 便, 则), oraciones de más de ~12 caracteres sin pausa, y discurso indirecto (usa cita directa con comillas).',
-      '- Cambia lo literario por lo simple: 悄悄地 → 很小声地/慢慢地; 低声说 → 小声说; 勇敢 → (quítalo); 想象 → 想; 孤独 → 一个人, 不开心.',
-      '- Sustantivos muy específicos (tipos de árbol, flor, tela, mueble, prenda, comida rara…) → la palabra general: 白桦树 → 树; 玫瑰 → 花; 泡泡袖 → 漂亮的衣服; 小路 → 路.',
-      '- Vocabulario base de HSK 1–2: usa SOLO estas palabras (y sus combinaciones obvias), más lo que viene aparte en el pedido: los NOMBRES Y TÉRMINOS del libro, las PALABRAS QUE EL LECTOR YA CONOCE y las de REPASO (esas tres listas también están permitidas), y los números. Cualquier otra palabra cuenta como «fuera de la lista». Si necesitas otra, usa la más general de la lista o quita ese detalle; como mucho 1 palabra fuera de la lista cada 3 párrafos. Lista: ' + ZH_A1_WORDS + '.',
-      '- AUTORREVISIÓN antes de responder: si una palabra o estructura no es de HSK 1–2, cámbiala o quita ese detalle.'
-    ],
-    [ // A2 · HSK 3
-      '- Chino simplificado, vocabulario de HSK 1–3 (~600–1 000 palabras): la base de HSK 1–2 (' + ZH_A1_WORDS.split(' ').length + ' palabras como 人, 家, 去, 好…) más palabras frecuentes de HSK 3. Los sustantivos muy específicos, por el general (白桦树 → 树; 泡泡袖 → 衣服).',
-      '- Gramática hasta HSK 3: además de lo básico, 把 simple, 着, 比, 得 de grado, 一边……一边……, 如果……就……, 虽然……但是……, 先……然后……, 越来越, 又……又…….',
-      '- EVITA: 被 salvo casos muy simples, 成语, lengua escrita o clásica, complementos potenciales complejos, oraciones muy largas y discurso indirecto largo.',
-      '- AUTORREVISIÓN antes de responder: si algo es de HSK 4 o más, cámbialo o quítalo.'
-    ]
+    { // A1 · HSK 1–2
+      vocab: () => 'HSK 1–2, en chino simplificado. ' + LIST_RULE + ZH_A1_WORDS + '. Sustantivos específicos → el general. Ejemplos: 白桦树 → 树; 玫瑰 → 花; 泡泡袖 → 漂亮的衣服; 悄悄地 → 小声地; 低声说 → 小声说; 想象 → 想; 孤独 → 一个人, 不开心; 勇敢 → quítalo.',
+      grammar: 'solo HSK 1–2: 是, 有, 在 (+ lugar + verbo), 了 de acción terminada, 过, 吗/呢/吧, 不/没, 想/要/会/能/可以, 很 + adjetivo, 的, clasificadores comunes (个, 本, 只, 件), 因为……所以……, 但是, 还是/或者, 一下, 太……了, 一起, 都/也. EVITA: 把, 被, 着 (salvo 看着/笑着), complementos complejos, 得 de grado largo, 成语 y refranes, lengua escrita o clásica (之, 而, 乃, 于, 便, 则) y el discurso indirecto (usa cita directa).',
+      style: 'oraciones de no más de ~12 caracteres sin pausa; la narración con 了 para lo que ya pasó.'
+    },
+    { // A2 · HSK 3
+      vocab: () => 'HSK 1–3, en chino simplificado: la base de HSK 1–2 (' + ZH_A1_WORDS.split(' ').length + ' palabras como 人, 家, 去, 好…) más palabras frecuentes de HSK 3. Sustantivos específicos → el general (白桦树 → 树; 泡泡袖 → 衣服).',
+      grammar: 'hasta HSK 3: lo básico más 把 simple, 着, 比, 得 de grado, 一边……一边……, 如果……就……, 虽然……但是……, 先……然后……, 越来越, 又……又……. EVITA: 被 salvo casos muy simples, 成语, lengua escrita o clásica, complementos potenciales complejos y discurso indirecto largo.',
+      style: 'oraciones cortas; la narración con 了 para lo que ya pasó.'
+    }
   ],
   en: [
-    [ // A1
-      '- Narración SIEMPRE en pasado simple (walked, said); el presente solo en los diálogos.',
-      '- Gramática solo A1: presente simple y continuo, pasado simple, going to / will, can, imperativo, there is/are, and/but/because/so, preguntas simples.',
-      '- EVITA: pasado perfecto, presente perfecto, pasiva, condicionales, oraciones de relativo (who/which/that) salvo muy cortas, gerundios como sujeto, estilo indirecto (usa comillas), phrasal verbs salvo los muy comunes (get up, sit down, look at, go out, come in), modismos y vocabulario literario.',
-      '- Cambia lo literario por lo simple: tiptoed → walked quietly; whispered → said quietly; gazed/stared → looked; exclaimed/cried → said; furious → very angry; enormous → very big; lonely → alone and sad; brave → (quítalo).',
-      '- Sustantivos muy específicos (tipos de árbol, flor, tela, mueble, prenda, comida rara…) → la palabra general: birch → tree; rose → flower; puffed sleeves → a pretty dress; path/lane → road.',
-      '- Vocabulario base A1: usa SOLO estas palabras (y sus formas: plurales, -ed, -ing, -s), más lo que viene aparte en el pedido: los NOMBRES Y TÉRMINOS del libro, las PALABRAS QUE EL LECTOR YA CONOCE y las de REPASO (esas tres listas también están permitidas), y los números. Cualquier otra palabra cuenta como «fuera de la lista». Si necesitas otra, usa la más general de la lista o quita ese detalle; como mucho 1 palabra fuera de la lista cada 3 párrafos. Lista: ' + EN_A1_WORDS + '.',
-      '- AUTORREVISIÓN antes de responder: si una palabra no está entre las ~800 más comunes del inglés, cámbiala o quita ese detalle.'
-    ],
-    [ // A2
-      '- Narración siempre en pasado simple (y pasado continuo para lo que estaba pasando).',
-      '- Vocabulario: la base A1 (' + EN_A1_WORDS.split(' ').length + ' palabras como house, go, good, happy…) más palabras frecuentes de A2 (~1 500 en total). Los sustantivos muy específicos, por el general (birch → tree; puffed sleeves → pretty sleeves).',
-      '- Gramática hasta A2: lo de A1 más pasado continuo, presente perfecto simple, comparativos y superlativos, should/must/have to, primer condicional, relativos simples con who/that, phrasal verbs comunes.',
-      '- EVITA: pasado perfecto continuo, pasiva salvo casos muy simples, segundo y tercer condicional, estilo indirecto largo, modismos y vocabulario literario o raro.',
-      '- AUTORREVISIÓN antes de responder: si una palabra o estructura es de B1 o más, cámbiala o quítala.'
-    ]
+    { // A1
+      vocab: () => 'A1. ' + LIST_RULE + EN_A1_WORDS + '. Sustantivos específicos → el general. Ejemplos: birch → tree; rose → flower; puffed sleeves → a pretty dress; path → road; tiptoed → walked quietly; whispered → said quietly; gazed/stared → looked; exclaimed → said; furious → very angry; enormous → very big; lonely → alone and sad; brave → quítalo.',
+      grammar: 'solo A1: presente simple y continuo, pasado simple, going to / will, can, imperativo, there is/are, and/but/because/so, preguntas simples. EVITA: pasado perfecto, presente perfecto, pasiva, condicionales, relativos (who/which/that) salvo muy cortos, gerundios como sujeto, estilo indirecto (usa comillas), phrasal verbs salvo los muy comunes (get up, sit down, look at, go out, come in) y modismos.',
+      style: 'narración siempre en pasado simple (walked, said), el presente solo en los diálogos.'
+    },
+    { // A2
+      vocab: () => 'A2: la base A1 (' + EN_A1_WORDS.split(' ').length + ' palabras como house, go, good, happy…) más palabras frecuentes de A2 (~1 500 en total). Lo literario o raro → lo común; sustantivos específicos → el general (birch → tree).',
+      grammar: 'hasta A2: lo de A1 más pasado continuo, presente perfecto simple, comparativos y superlativos, should/must/have to, primer condicional, relativos simples con who/that, phrasal verbs comunes. EVITA: pasado perfecto continuo, pasiva salvo casos muy simples, segundo y tercer condicional, estilo indirecto largo y modismos.',
+      style: 'narración siempre en pasado simple (y pasado continuo para lo que estaba pasando), el presente solo en los diálogos.'
+    }
   ]
 };
 function levelRules(lang, lvl){
-  const i = lvIdx(lvl), ko = lang === 'ko';
-  const words = ['las ~800 palabras más frecuentes y cotidianas (familia, casa, comida, tiempo, lugares, acciones básicas)', 'unas 1 500–2 000 palabras frecuentes', 'unas 3 000–4 000 palabras frecuentes', 'vocabulario general amplio; evita solo lo raro, literario o arcaico', 'casi todo el vocabulario; evita solo lo muy raro o arcaico', 'cualquier vocabulario, más claro que el original'][i];
+  const i = lvIdx(lvl), b = i <= 1 ? BASIC[lang]?.[i] : null, ko = lang === 'ko';
+  const vocab = b ? b.vocab() : ['las ~800 palabras más frecuentes y cotidianas', 'unas 1 500–2 000 palabras frecuentes', 'unas 3 000–4 000 palabras frecuentes; lo literario o raro → lo común', 'vocabulario general amplio; evita solo lo raro, literario o arcaico', 'casi todo el vocabulario; evita solo lo muy raro o arcaico', 'cualquier vocabulario, más claro que el original'][i];
+  const grammar = b ? b.grammar : ko ? [
+      'solo TOPIK 1 (-아요/어요, -았/었어요, -고, -지만, -아서/어서, -고 싶다, -(으)ㄹ 수 있다…). EVITA el discurso indirecto (usa cita directa).',
+      'hasta TOPIK 2 (-(으)면, -기 때문에, -(으)니까, -는데, -(으)ㄹ 때, -아야/어야 하다…). EVITA conectores escritos y refranes.',
+      'hasta TOPIK 3: conectores y terminaciones intermedias frecuentes (-도록, -(으)ㄴ/는 것 같다, -다가, -(으)려고, -는 동안…) con moderación. EVITA: -았어야 했다, -임에 틀림없다, -곤 하다, -(으)ㄹ 뻔하다, -듯이, -는 만큼, -더라도 y cadenas de modificadores.',
+      '', '', ''][i] : [
+      'solo básica (presente, pasado y futuro simples, imperativo). EVITA subjuntivo, condicionales, pasiva y relativos complejos.',
+      'básica-intermedia (presente, pasados frecuentes, futuro, condicional simple, relativos simples). EVITA subjuntivo complejo, pasiva y estilo indirecto largo.',
+      '', '', '', ''][i];
+  const style = b ? b.style : ko ? (i <= 1 ? 'narración en cortés -았/었어요, el presente solo en los diálogos; cada personaje con el mismo registro.' : 'narración en -았다/었다 y diálogos con un registro coherente para cada personaje; el mismo en todo el libro.')
+                               : 'el tiempo verbal de la narración, fijo en todo el libro.';
   const len = ['5 a 8 palabras', '6 a 12 palabras', 'hasta unas 15 palabras', 'hasta unas 20 palabras', '', ''][i];
-  const out = [`- Vocabulario permitido: ${words}.`];
-  if (len) out.push(`- Oraciones cortas: ${len} cada una; una idea por oración. Divide las oraciones largas y evita encadenar subordinadas.`);
-  if (i <= 1) out.push('- PUEDES QUITAR descripciones largas, detalles secundarios, comentarios del narrador y comparaciones: conserva los hechos principales, quién hace qué y los diálogos importantes (simplificados). Un párrafo que es solo descripción puede quedar en una sola oración corta. Es preferible quitar un detalle que usar una palabra o una estructura difícil.');
-  else if (i === 2) out.push('- Puedes acortar descripciones muy largas, pero conserva los hechos y los diálogos.');
-  else out.push('- Conserva casi todo; simplifica solo lo más difícil.');
-  if (ko) {
-    const g = [
-      'Gramática solo de TOPIK 1: -아요/어요, -았/었어요, -(으)ㄹ 거예요, -고, -지만, -아서/어서 (causa), -(으)러 가다, -고 싶다, -(으)세요, 안/못, -(으)ㄹ 수 있다/없다, -지 마세요, y las partículas básicas (이/가, 은/는, 을/를, 에, 에서, 도, 하고, 의, 와/과, (으)로). Modificadores de sustantivo (-는/-(으)ㄴ) solo muy cortos y como mucho uno por oración.',
-      'Gramática hasta TOPIK 2: lo de TOPIK 1 más -는/-(으)ㄴ/-(으)ㄹ como modificador simple, -(으)면, -기 때문에, -(으)니까, -는데/-(으)ㄴ데, -(으)ㄴ 후에, -기 전에, -(으)ㄹ 때, -아야/어야 하다, -게 되다, -는 것, -(으)ㄴ 적이 있다, -고 있다.',
-      'Gramática hasta TOPIK 3: puedes usar conectores y terminaciones intermedias frecuentes (-도록, -(으)ㄴ/는 것 같다, -다가, -(으)려고, -는 동안, -(으)ㄹ까 봐…) con moderación.',
-      '', '', ''][i];
-    if (g) out.push('- ' + g);
-    if (i <= 2) out.push('- EVITA: -았어야 했다, -(으)ㄹ 수 있었을 것이다, -임에 틀림없다, -(으)ㄹ지도 모르다, -곤 하다, -(으)ㄹ 뻔하다, -듯이, -는 만큼, -더라도, discurso indirecto (-다고 하다/-냐고 묻다: usa cita directa con comillas) y cadenas de modificadores.');
-    out.push(i <= 1 ? '- Estilo FIJO en todo el libro: narración y descripción en cortés -아요/어요 (p. ej. «마릴라는 부엌에 있었어요»). En los diálogos, cada personaje mantiene siempre el mismo registro (los adultos entre sí en -아요/어요).'
-                    : '- Estilo FIJO en todo el libro: narración en -았다/었다 y diálogos con un registro coherente para cada personaje.');
-  } else {
-    const g = ['Gramática solo básica: presente y pasado simple, futuro simple, imperativo; sin subjuntivo, condicionales, pasiva ni oraciones de relativo complejas.',
-      'Gramática básica-intermedia: presente, pasados frecuentes, futuro, condicional simple, relativos simples; evita subjuntivo complejo, pasiva y estilo indirecto largo.', '', '', '', ''][i];
-    if (g) out.push('- ' + g);
-    out.push('- Mantén el tiempo verbal de la narración fijo en todo el libro.');
-  }
-  if (i <= 1 && BASIC_PACKS[lang]) out.push(...BASIC_PACKS[lang][i]);
+  const out = [`- Vocabulario: ${vocab}`];
+  if (grammar) out.push(`- Gramática: ${grammar}`);
+  out.push(`- Estilo: ${style}`);
+  if (len) out.push(`- Oraciones: ${len}, una idea por oración; divide las largas y no encadenes subordinadas.`);
+  out.push(i <= 1 ? '- Qué quitar: puedes quitar descripciones largas, detalles secundarios, comentarios del narrador y comparaciones; conserva los hechos, quién hace qué y los diálogos importantes. Antes que usar algo difícil, quita el detalle.'
+         : i === 2 ? '- Qué quitar: puedes acortar descripciones muy largas, pero conserva los hechos y los diálogos.' : '- Qué quitar: conserva casi todo; simplifica solo lo más difícil.');
+  if (i <= 2) out.push(`- Autorrevisión: antes de responder, lee cada oración; lo que esté sobre ${lvLabel(lang, lvl)}, cámbialo por algo más simple o quítalo.`);
   return out;
 }
 function simpSystem(src, lang, lvl){
@@ -863,16 +843,10 @@ function simpSystem(src, lang, lvl){
   return [
     tr ? `Eres traductor y editor de lecturas graduadas (libros adaptados para estudiantes). Traduces un fragmento de un libro escrito en ${S2.name} al ${L.name}, adaptado para un lector de nivel ${lvLabel(lang, lvl)} del MCER que aprende ${L.name}.`
        : `Eres editor de lecturas graduadas en ${L.name} (libros adaptados para estudiantes). Reescribes un fragmento de un libro para un lector de nivel ${lvLabel(lang, lvl)} del MCER.`,
-    `Devuelve en paras los párrafos ${tr ? 'traducidos' : 'reescritos'}, en orden y escritos en ${L.name}; en cada uno, n es el número del párrafo recibido al que corresponde. Lo normal es uno por cada párrafo recibido, pero si así la escena queda más clara y natural puedes juntar dos o más seguidos en uno (n = el número del primero) o dividir uno largo en varios (repite su n). Que no se pierda ninguno: cada párrafo recibido tiene que quedar dicho en alguno. Nunca cortes una oración entre dos párrafos, y cada línea de diálogo sigue con quien la dice.`,
-    '- Conserva la historia: los hechos, quién hace y dice qué, y el tono. No agregues cosas que no están.',
-    '- El fragmento puede empezar o terminar a mitad de una escena. El CONTEXTO ANTERIOR y el CONTEXTO SIGUIENTE (si vienen, del original) sirven para que lo que reescribas encaje con lo de antes y lo de después (si un diálogo responde a algo anterior, que se entienda): no los incluyas en paras.',
+    `- Formato: devuelve en paras los párrafos ${tr ? 'traducidos' : 'reescritos'}, en orden y en ${L.name}; n es el número del párrafo recibido al que corresponde. Normalmente uno por párrafo, pero puedes juntar seguidos (n = el del primero) o dividir uno largo (repite su n) si la escena queda más clara; que no se pierda ninguno y no cortes oraciones entre párrafos. Los títulos quedan como título corto, solos en su párrafo. Todos los diálogos, entre comillas y con quien los dice.`,
+    '- Historia: conserva los hechos, quién hace y dice qué, y el tono; no agregues nada. El CONTEXTO ANTERIOR y SIGUIENTE (si vienen, del original) son solo para que encaje con lo de antes y después: no los incluyas.',
     ...levelRules(lang, lvl),
-    '- Usa EXACTAMENTE la forma de los NOMBRES Y TÉRMINOS que vienen en el pedido (siempre igual en todo el libro). Puedes usar esos términos clave aunque estén sobre el nivel.',
-    '- Las listas del pedido son distintas y no se mezclan: NOMBRES Y TÉRMINOS = cómo se escriben los nombres y unas pocas palabras clave del libro (úsalos siempre así); PALABRAS QUE EL LECTOR YA CONOCE = puedes usarlas libremente; PALABRAS DE REPASO = úsalas donde encajen. Ninguna es texto para traducir ni para meter a la fuerza.',
-    '- Si un párrafo es un título, déjalo como título corto y solo en su párrafo.',
-    '- Si vienen PALABRAS QUE EL LECTOR YA CONOCE, prefiérelas cuando sirvan.',
-    '- Si vienen PALABRAS DE REPASO, úsalas cada vez que tengan sentido y respeten el nivel: prefiere esa palabra o ese verbo antes que un sinónimo, para que el lector las vea seguido. Nunca las fuerces donde no encajan ni cambies la historia para meterlas.',
-    '- Usa comillas en todos los diálogos.'
+    '- Listas del pedido (permitidas aunque no estén en el vocabulario del nivel): NOMBRES Y TÉRMINOS = cómo se escriben los nombres y unas pocas palabras clave del libro, úsalos siempre así; PALABRAS QUE EL LECTOR YA CONOCE = prefiérelas cuando sirvan; PALABRAS DE REPASO = úsalas cada vez que tengan sentido (antes que un sinónimo), sin forzarlas ni cambiar la historia.'
   ].join('\n');
 }
 function checkSystem(lang, lvl){
@@ -880,7 +854,7 @@ function checkSystem(lang, lvl){
     `Eres evaluador de lecturas graduadas en ${LANGS[lang].name}. Revisas si unos párrafos numerados están de verdad en el nivel ${lvLabel(lang, lvl)} del MCER.`,
     'Para cada párrafo que tenga algo claramente SOBRE ese nivel, devuelve un elemento en problems: para (su número), words (las palabras demasiado difíciles para ese nivel, tal como aparecen) y grammar (las formas gramaticales demasiado difíciles, tal como aparecen). Si un párrafo está bien, no lo incluyas.',
     'No marques: nombres propios, los TÉRMINOS PERMITIDOS que vienen en el pedido, ni palabras del nivel o inferiores. Sé estricto con el nivel, pero no inventes problemas.',
-    ...levelRules(lang, lvl).filter(r => /Vocabulario|Gramática|EVITA|Cambia|Narración/.test(r))
+    ...levelRules(lang, lvl).filter(r => /^- (Vocabulario|Gramática|Estilo)/.test(r))
   ].join('\n');
 }
 
