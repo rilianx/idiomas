@@ -251,15 +251,19 @@ function placeTip(tip, el){
 // palabras relacionadas (las que se aprenden juntas: posiciones, colores, momentos del día…), para la ficha de una palabra
 const RELATED = { type: 'array', items: obj({ group: STR, words: { type: 'array', items: obj({ t: STR, gloss: STR }) } }) };
 const relatedRule = langName => `- related: 1 a 3 grupos de palabras que se aprenden junto con esta, de su misma serie o campo (p. ej. para «abajo»: arriba, al lado, delante, detrás…; para un color: otros colores; para «mañana»: tarde, noche, mediodía…; para un verbo: su opuesto y verbos de la misma situación). Cada grupo: group, su nombre corto en español; words, 4 a 8 palabras comunes y útiles en ${langName} (t, en forma de diccionario; gloss, en español en 1 a 3 palabras), con los opuestos si los hay y sin repetir la palabra consultada. [] si no tiene una serie natural (p. ej. una partícula o una palabra muy específica).`;
-// las palabras que ya tenían su ficha sin las relacionadas: se piden solas (un pedido corto y barato) al abrirla
+// para recordarla: una mnemotecnia y su conexión con otras palabras (raíz, hanja, cognados, partes)
+const rememberRule = langName => `- remember: ayuda para RECORDAR la palabra, en español, 1 a 3 frases cortas: su conexión con otras palabras (misma raíz o carácter: p. ej. 학교/학생/학원 comparten 학 «estudio»; partes que la forman; cognados con el español o el inglés) y/o una mnemotecnia concreta (un parecido de sonido con una palabra española y una imagen que los una). Que sea útil y nada forzado; si no hay nada bueno, solo la conexión. Escribe las palabras de ${langName} en su alfabeto.`;
+// las palabras que ya tenían su ficha sin las relacionadas o sin la ayuda para recordar: se piden solas (un pedido
+// corto y barato) al abrirla
 const REL_BUSY = new Set(), REL_FAIL = new Set();
 async function ensureRelated(e, langName, model, kind, done){
-  if (!e?.lemma || e.related !== undefined || REL_BUSY.has(e.lemma) || REL_FAIL.has(e.lemma)) return;
+  if (!e?.lemma || (e.related !== undefined && e.remember !== undefined) || REL_BUSY.has(e.lemma) || REL_FAIL.has(e.lemma)) return;
   REL_BUSY.add(e.lemma);
   try {
-    const out = await ask(model, `Eres profesor de ${langName} para hispanohablantes.\n` + relatedRule(langName),
-      `PALABRA: «${e.lemma}»${e.gloss ? ` (${e.gloss})` : ''}${e.pos ? ` · ${e.pos}` : ''}`, obj({ related: RELATED }), { effort: 'low', maxTokens: 2000, ms: 60000, kind, fast: true });
-    e.related = out.related || [];
+    const out = await ask(model, `Eres profesor de ${langName} para hispanohablantes.\n` + relatedRule(langName) + '\n' + rememberRule(langName),
+      `PALABRA: «${e.lemma}»${e.gloss ? ` (${e.gloss})` : ''}${e.pos ? ` · ${e.pos}` : ''}`, obj({ related: RELATED, remember: STR }), { effort: 'low', maxTokens: 2500, ms: 60000, kind, fast: true });
+    if (e.related === undefined) e.related = out.related || [];
+    e.remember = out.remember || '';
   } catch (err) { REL_FAIL.add(e.lemma); console.warn('palabras relacionadas:', err.message); }
   finally { REL_BUSY.delete(e.lemma); }
   done?.();
@@ -269,6 +273,8 @@ function entryHTML(e, { lang = 'ko', extra = 'Hanja', sentence = false, maxForms
   let h = '';
   if (e.meaning) h += `<div class="sec-t">Significado</div><div>${esc(e.meaning)}</div>`;
   if (e.explanation) h += `<div class="sec-t">Explicación</div><div>${esc(e.explanation)}</div>`;
+  if (e.remember) h += `<div class="sec-t">💡 Para recordarla</div><div class="form">${esc(e.remember)}</div>`;
+  else if (e.remember === undefined && REL_BUSY.has(e.lemma)) h += `<div class="sec-t">💡 Para recordarla</div><div class="busy small">pensando…</div>`;
   if (e.hanja) h += `<div class="small" style="margin-top:6px">${esc(extra)}: ${esc(e.hanja)}</div>`;
   if (e.irregular) h += `<div class="form">⚠ ${esc(e.irregular)}</div>`;
   // en línea, como las palabras relacionadas: forma (etiqueta) · forma (etiqueta)… (ocupa mucho menos que una tabla)

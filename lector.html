@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Leamos · lector</title>
-<link rel="stylesheet" href="comun.css?v=2026-11-14c">
+<link rel="stylesheet" href="comun.css?v=2026-12-19">
 <style>
 header select{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 6px;max-width:34vw;min-width:0;font-size:14px}
 @media (max-width:480px){header{gap:5px;padding:8px}header .ib{min-width:34px;height:36px;padding:0 5px}header select{flex:1 1 0;max-width:none;padding:0 3px}header .sp{display:none}}
@@ -133,7 +133,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
 <div id="sheet" hidden></div>
 <div id="panel" hidden><div class="ph"><h2 id="ptitle"></h2><button class="ib" id="pclose">✕</button></div><div class="pb" id="pbody"></div></div>
 
-<script src="comun.js?v=2026-11-14c"></script>   <!-- (?v=: cambiarlo cuando cambie comun.js/css, para que el navegador no use una copia vieja) -->
+<script src="comun.js?v=2026-12-19"></script>   <!-- (?v=: cambiarlo cuando cambie comun.js/css, para que el navegador no use una copia vieja) -->
 <script>
 'use strict';
 /* =====================================================================
@@ -144,7 +144,7 @@ h3.para{font-size:calc(var(--fs) * 1.15);line-height:1.6;margin:1.2em 0 .7em}
    «Hablemos» en el mismo sitio), los libros en IndexedDB.
    ===================================================================== */
 
-const APP_VERSION = '2026-12-18 · 101';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
+const APP_VERSION = '2026-12-19 · 102';   // (subir en cada cambio: se ve en la biblioteca y en Ajustes)
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 
@@ -672,7 +672,7 @@ function partialSentences(raw){
 const GPOINTS = { type: 'array', items: obj({ pattern: STR, title: STR, desc: STR, level: { type: 'string', enum: CEFR } }) };
 const GLESSON_SCHEMA = obj({ explanation: STR, formation: STR, examples: { type: 'array', items: obj({ text: STR, es: STR }) }, mistakes: STR });
 const ENTRY = obj({ query: STR, lemma: STR, pos: { type: 'string', enum: POS }, gloss: STR, in_context: STR, meaning: STR, explanation: STR, hanja: STR, irregular: STR,
-  conjugations: { type: 'array', items: obj({ form: STR, label: STR }) }, examples: { type: 'array', items: obj({ text: STR, es: STR }) }, related: RELATED, points: GPOINTS });
+  conjugations: { type: 'array', items: obj({ form: STR, label: STR }) }, examples: { type: 'array', items: obj({ text: STR, es: STR }) }, related: RELATED, remember: STR, points: GPOINTS });
 // explicar un trozo, en dos pedidos a la vez: la traducción (modelo barato, rápida) y la explicación (modelo caro);
 // el palabra por palabra sale del análisis del párrafo, que ya está
 const PHRASE_TR_SCHEMA = obj({ translation: STR, literal: STR });
@@ -730,6 +730,7 @@ function defSystem(lang){
     '- conjugations: para verbos y adjetivos, 6 a 8 formas comunes con su etiqueta en español; para otras categorías, [].',
     `- examples: 2 oraciones de ejemplo cortas y naturales en ${L.name} (text) con su traducción (es).`,
     relatedRule(L.name),
+    rememberRule(L.name),
     pointsRule('esa palabra tal como está en la oración (su forma)'),
     '- in_context: explica con detalle (2 a 4 frases) qué significa la palabra EN ESA oración del libro, qué forma tiene y qué aporta (conjugación, partícula, matiz, registro), usando las oraciones anteriores si vienen.',
     'Sé exacto: no inventes formas ni significados.'
@@ -1775,7 +1776,7 @@ async function explainWord(){
     const l = lemmaOf({ lemma: x.lemma || sh.tok.lemma, pos: x.pos }) || lemmaOf(sh.tok);
     const e = DICT[l] || ensureEntry({ ...sh.tok, lemma: l, pos: x.pos, gloss: x.gloss }, sent);
     Object.assign(e, { pos: x.pos || e.pos, gloss: e.gloss || x.gloss, meaning: x.meaning, explanation: x.explanation, hanja: x.hanja, irregular: x.irregular,
-      conjugations: x.conjugations || [], examples: (x.examples || []).map(ex => ({ ko: ex.text, es: ex.es })), related: x.related || [], detailed: true });
+      conjugations: x.conjugations || [], examples: (x.examples || []).map(ex => ({ ko: ex.text, es: ex.es })), related: x.related || [], remember: x.remember || '', detailed: true });
     touch(l);
     const pts = registerPoints(x.points, { key: wordKey(sh), kind: 'word', word: sh.tok.t, lemma: l, text: sent, ctx: x.in_context || '', ...refPlace(sh.p, sh.si) }, lang);
     if (x.in_context) dbPut('expl', { k: wordKey(sh), ctx: x.in_context, lemma: l, points: pts, date: Date.now() });
@@ -1811,7 +1812,7 @@ function refreshSheet(){
     if (SHEET.ctx && !live?.ctx) h += `<div class="sec-t">En esta oración${SHEET.saved ? ' <span style="text-transform:none;letter-spacing:0">· guardada</span>' : ''}</div><div class="form">${esc(SHEET.ctx)}</div>`;
     if (live?.ctx) h += `<div class="sec-t">En esta oración</div><div class="form">${esc(live.ctx)} ▍</div>`;
     if (live && (live.meaning || live.explanation)) h += (live.meaning ? `<div class="sec-t">Significado</div><div>${esc(live.meaning)}</div>` : '') + (live.explanation ? `<div class="sec-t">Explicación</div><div>${esc(live.explanation)} ▍</div>` : '');
-    if (e?.detailed && e.related === undefined && SHEET.busy !== 'def') { const s0 = SHEET; ensureRelated(e, LANGS[lang].name, S.chatModel, 'read', () => { touch(l); if (SHEET === s0) refreshSheet(); }); }
+    if (e?.detailed && (e.related === undefined || e.remember === undefined) && SHEET.busy !== 'def') { const s0 = SHEET; ensureRelated(e, LANGS[lang].name, S.chatModel, 'read', () => { touch(l); if (SHEET === s0) refreshSheet(); }); }
     if (e && !(live && (live.meaning || live.explanation))) h += entryHTML(e, { lang, extra: LANGS[lang]?.extra || 'Nota', sentence: true, maxForms: 12 });
     if (SHEET._chips) h += SHEET._chips;
     if (SHEET.busy === 'ana') h += `<div class="busy" style="margin-top:8px">Analizando el párrafo…</div>`;
